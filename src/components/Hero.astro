@@ -1,0 +1,240 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<section class="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 arch-grid hairline-b">
+  <!-- Subtle ambient radial tint -->
+  <div
+    class="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full opacity-[0.14] blur-3xl"
+    style="background: radial-gradient(circle, #1B3BFF 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute bottom-0 left-[-8%] h-[360px] w-[360px] rounded-full opacity-[0.10] blur-3xl"
+    style="background: radial-gradient(circle, #D95D39 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Editorial Column (7 cols) -->
+      <div class="lg:col-span-7">
+        <div
+          data-reveal="hero"
+          class="inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-4 py-1.5 backdrop-blur-sm"
+        >
+          <span class="signal-dot"></span>
+          <span class="font-mono text-[11px] font-medium tracking-[0.15em] text-[var(--ink)] uppercase">
+            {siteConfig.regionLabel}
+          </span>
+        </div>
+
+        <h1
+          data-reveal="hero"
+          class="mt-7 font-display text-[clamp(2.8rem,6.3vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+        >
+          Sites que <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">impressionam</span> e tráfego que traz <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes.</span>
+        </h1>
+
+        <p
+          data-reveal="hero"
+          class="mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
+        >
+          Projetamos páginas autorais, ultrarrápidas e preparadas para o Google — integradas a campanhas de
+          <strong class="font-semibold text-[var(--ink)]">Google Ads</strong> e
+          <strong class="font-semibold text-[var(--ink)]">Meta Ads</strong> pensadas para pequenas e médias empresas em São Paulo.
+        </p>
+
+        <div data-reveal="hero" class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href="#contato"
+            class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-[var(--accent)]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+          >
+            <span>Solicitar protótipo grátis</span>
+            <svg
+              class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+
+          <a
+            href="/projetos"
+            class="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-4 text-sm font-semibold text-[var(--ink)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-black/30 hover:bg-white"
+          >
+            <span>Ver projetos conceituais</span>
+            <span class="font-mono text-xs text-[var(--ink-muted)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
+          </a>
+        </div>
+
+        <!-- Micro proof strip -->
+        <div
+          data-reveal="hero"
+          class="mt-12 grid max-w-lg grid-cols-3 gap-6 pt-8 hairline-t"
+        >
+          <div>
+            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">0.6s</p>
+            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Carga alvo</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">100%</p>
+            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Sob medida</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">SEO</p>
+            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Local SP nativo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Avant-Garde Interactive Bento Showcase (5 cols) -->
+      <div class="relative lg:col-span-5" data-reveal="hero">
+        <div id="hero-bento" class="relative mx-auto max-w-md lg:max-w-none">
+          <!-- Main browser showcase card -->
+          <div class="relative overflow-hidden rounded-[28px] border border-black/10 bg-white p-5 shadow-[0_30px_80px_-25px_rgba(17,19,21,0.18)] transition-transform duration-500 will-change-transform">
+            <!-- Browser chrome -->
+            <div class="flex items-center justify-between pb-4 hairline-b">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#E5E2DC]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#E5E2DC]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#E5E2DC]"></span>
+              </div>
+              <div class="rounded-full bg-[var(--surface)] px-3 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
+                suaempresa.com.br
+              </div>
+              <span class="h-2 w-2 rounded-full bg-emerald-500" title="Online"></span>
+            </div>
+
+            <!-- Stylized mini site inside browser -->
+            <div class="mt-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-bold tracking-tight text-[var(--ink)]">MARCA®</span>
+                <div class="flex gap-2">
+                  <span class="h-1.5 w-8 rounded-full bg-black/10"></span>
+                  <span class="h-1.5 w-8 rounded-full bg-black/10"></span>
+                  <span class="h-4 w-12 rounded-full bg-[var(--ink)]"></span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[var(--ink)] p-5 text-[var(--canvas)]">
+                <span class="inline-block rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#A9B8FF] uppercase">
+                  Nova Landing Page
+                </span>
+                <p class="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.02em]">
+                  Mais confiança em <span class="font-editorial font-normal text-[#A9B8FF]">cada clique.</span>
+                </p>
+                <div class="mt-4 flex items-center gap-2">
+                  <span class="inline-flex h-7 items-center rounded-full bg-[var(--accent)] px-3.5 text-[10px] font-semibold text-white">
+                    Pedir orçamento →
+                  </span>
+                  <span class="h-1.5 w-14 rounded-full bg-white/20"></span>
+                </div>
+              </div>
+
+              <!-- Mini conversion bar chart -->
+              <div class="rounded-2xl bg-[var(--canvas)] p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                    Leads qualificados · SP
+                  </span>
+                  <span class="rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
+                    +148%
+                  </span>
+                </div>
+                <div class="mt-4 flex h-16 items-end gap-2" aria-hidden="true">
+                  <div class="h-[34%] flex-1 rounded-t-md bg-black/10"></div>
+                  <div class="h-[48%] flex-1 rounded-t-md bg-black/10"></div>
+                  <div class="h-[42%] flex-1 rounded-t-md bg-black/15"></div>
+                  <div class="h-[66%] flex-1 rounded-t-md bg-[var(--accent)]/45"></div>
+                  <div class="h-[78%] flex-1 rounded-t-md bg-[var(--accent)]/70"></div>
+                  <div class="h-[100%] flex-1 rounded-t-md bg-[var(--accent)]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Lighthouse Performance Gauge -->
+          <div class="animate-float-slow absolute -left-3 -bottom-8 flex items-center gap-3.5 rounded-2xl border border-black/10 bg-white/95 p-3.5 shadow-[0_20px_50px_-15px_rgba(17,19,21,0.22)] backdrop-blur sm:-left-9 sm:bottom-6">
+            <div class="relative flex h-[76px] w-[76px] items-center justify-center">
+              <svg class="h-full w-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="34"
+                  fill="none"
+                  stroke="#E5E7EB"
+                  stroke-width="6"
+                />
+                <circle
+                  data-gauge-ring
+                  cx="40"
+                  cy="40"
+                  r="34"
+                  fill="none"
+                  stroke="#059669"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-dasharray="213.6"
+                  stroke-dashoffset="4.3"
+                />
+              </svg>
+              <span class="absolute font-display text-xl font-extrabold text-[var(--ink)]">99</span>
+            </div>
+            <div class="pr-2">
+              <p class="font-mono text-[10px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">Lighthouse</p>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">Velocidade & SEO</p>
+              <p class="text-[11px] text-emerald-700 font-medium">Padrão Core Web Vitals</p>
+            </div>
+          </div>
+
+          <!-- Floating Campaign ROI Chip -->
+          <div class="animate-float-delayed absolute -right-2 -top-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(17,19,21,0.35)] sm:-right-6">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--signal)]/20 text-[var(--signal)]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-display text-sm font-extrabold leading-none">+3.4× ROI</p>
+              <p class="mt-1 font-mono text-[9px] tracking-[0.12em] text-white/60 uppercase">Google + Meta Ads</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupHeroParallax() {
+    const bento = document.getElementById('hero-bento');
+    if (!bento) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const card = bento.firstElementChild as HTMLElement | null;
+    if (!card) return;
+
+    bento.addEventListener('pointermove', (e) => {
+      const rect = bento.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+
+    bento.addEventListener('pointerleave', () => {
+      card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupHeroParallax);
+</script>

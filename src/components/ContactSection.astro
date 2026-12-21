@@ -1,0 +1,301 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  preselectedService?: string;
+  compactTop?: boolean;
+}
+
+const { preselectedService = '', compactTop = false } = Astro.props;
+---
+
+<section
+  id="contato"
+  class:list={[
+    'relative overflow-hidden',
+    compactTop ? 'py-12 sm:py-16' : 'py-24 sm:py-28 lg:py-32',
+  ]}
+>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+      <!-- Left Editorial CTA Copy -->
+      <div class="lg:col-span-5" data-reveal="scroll">
+        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+          04 / CONTATO & DIAGNÓSTICO
+        </p>
+        <h2 class="mt-4 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-[var(--ink)]">
+          Peça um <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">protótipo inicial</span> sem compromisso.
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-[var(--ink-muted)]">
+          Conte rapidamente sobre o seu negócio. Analisamos sua presença atual e retornamos com uma proposta clara — sem textos robóticos e sem enrolação.
+        </p>
+
+        <div class="mt-10 space-y-5 pt-8 hairline-t">
+          <div class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--ink)]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">Retorno ágil</p>
+              <p class="text-sm text-[var(--ink-muted)]">Respondemos em até 1 dia útil com uma primeira leitura do projeto.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--ink)]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">{siteConfig.city}</p>
+              <p class="text-sm text-[var(--ink-muted)]">Foco inicial em PMEs da capital e centro de SP, com atendimento online.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--ink)]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">E-mail direto</p>
+              <a href={`mailto:${siteConfig.email}`} class="text-sm text-[var(--accent)] hover:underline">
+                {siteConfig.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Lead Capture Card -->
+      <div class="lg:col-span-7" data-reveal="scroll" data-delay="0.1">
+        <div class="rounded-[30px] border border-black/10 bg-white p-6 shadow-[0_28px_70px_-28px_rgba(17,19,21,0.16)] sm:p-10">
+          <!-- Form -->
+          <form id="sclm-lead-form" class="space-y-5" novalidate data-preselected={preselectedService}>
+            <!-- Honeypot anti-spam -->
+            <div class="hidden" aria-hidden="true">
+              <label for="lead-website">Não preencha este campo</label>
+              <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-name" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                  Nome *
+                </label>
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Seu nome"
+                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="lead-company" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                  Empresa / Negócio *
+                </label>
+                <input
+                  id="lead-company"
+                  name="company"
+                  type="text"
+                  required
+                  placeholder="Ex.: Clínica Vida SP"
+                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-email" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                  E-mail *
+                </label>
+                <input
+                  id="lead-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="voce@empresa.com.br"
+                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="lead-phone" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                  Telefone / WhatsApp *
+                </label>
+                <input
+                  id="lead-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="(11) 99999-0000"
+                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-service" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                Interesse principal *
+              </label>
+              <select
+                id="lead-service"
+                name="service"
+                required
+                class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+              >
+                <option value="pack-combinado">Pack Combinado (Site + Tráfego Pago)</option>
+                <option value="criacao-de-sites">Criação de Site ou Landing Page</option>
+                <option value="trafego-pago">Gestão de Tráfego Pago (Google / Meta Ads)</option>
+                <option value="outro">Ainda estou avaliando opções</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lead-message" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                Conte brevemente sobre o projeto
+              </label>
+              <textarea
+                id="lead-message"
+                name="message"
+                rows="4"
+                placeholder="Qual o seu objetivo principal? Já possui site ou anúncios rodando?"
+                class="mt-2 w-full resize-none rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+              ></textarea>
+            </div>
+
+            <p id="sclm-form-error" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
+
+            <div class="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+              <p class="text-xs text-[var(--ink-muted)]">
+                Seus dados são usados apenas para responder à sua solicitação.
+              </p>
+              <button
+                id="sclm-form-submit"
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-7 py-4 text-sm font-semibold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                <span id="sclm-submit-label">Enviar solicitação</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Success State -->
+          <div id="sclm-form-success" class="hidden py-10 text-center">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-700">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--ink)]">
+              Recebemos seu pedido!
+            </h3>
+            <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
+              Obrigado pelo contato. Em até 1 dia útil retornaremos com um diagnóstico inicial.
+              <span class="mt-2 block font-mono text-[11px] uppercase text-[var(--accent)]">
+                [Modo protótipo: dados simulados no console · Supabase pronto para Fase 2]
+              </span>
+            </p>
+            <button
+              id="sclm-form-reset"
+              type="button"
+              class="mt-7 inline-flex items-center rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+            >
+              Enviar outra mensagem
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { submitLead, type LeadPayload } from '../lib/leads';
+
+  function setupLeadForm() {
+    const form = document.getElementById('sclm-lead-form') as HTMLFormElement | null;
+    const errorBox = document.getElementById('sclm-form-error');
+    const submitBtn = document.getElementById('sclm-form-submit') as HTMLButtonElement | null;
+    const submitLabel = document.getElementById('sclm-submit-label');
+    const successBox = document.getElementById('sclm-form-success');
+    const resetBtn = document.getElementById('sclm-form-reset');
+    const serviceSelect = document.getElementById('lead-service') as HTMLSelectElement | null;
+
+    if (!form || !errorBox || !submitBtn || !submitLabel || !successBox || !resetBtn) return;
+
+    // Support query param pre-selection (?servico=...)
+    const params = new URLSearchParams(window.location.search);
+    const desiredService = params.get('servico') || form.dataset.preselected || '';
+    if (serviceSelect && desiredService) {
+      const valid = Array.from(serviceSelect.options).some((opt) => opt.value === desiredService);
+      if (valid) serviceSelect.value = desiredService;
+    }
+
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      errorBox.classList.add('hidden');
+
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const company = String(data.get('company') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const service = String(data.get('service') ?? 'pack-combinado') as LeadPayload['service'];
+      const message = String(data.get('message') ?? '').trim();
+      const website = String(data.get('website') ?? '').trim();
+
+      if (!name || !company || !email || !phone) {
+        errorBox.textContent = 'Por favor, preencha os campos obrigatórios marcados com *.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Informe um endereço de e-mail válido.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Enviando...';
+
+      const result = await submitLead({ name, company, email, phone, service, message, website });
+
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Enviar solicitação';
+
+      if (!result.ok) {
+        errorBox.textContent = result.error ?? 'Não foi possível enviar agora. Tente novamente.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    };
+
+    resetBtn.onclick = () => {
+      form.reset();
+      successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    };
+  }
+
+  document.addEventListener('astro:page-load', setupLeadForm);
+</script>

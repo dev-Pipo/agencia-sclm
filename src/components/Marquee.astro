@@ -1,0 +1,20 @@
+---
+import { siteConfig } from '../config/site';
+const items = [...siteConfig.marqueeItems, ...siteConfig.marqueeItems];
+---
+
+<div
+  class="marquee-wrapper overflow-hidden bg-[var(--ink)] py-4 text-[var(--canvas)] select-none"
+  aria-label="Especialidades da Agência SCLM"
+>
+  <div class="marquee-track items-center gap-10">
+    {items.map((item) => (
+      <div class="flex shrink-0 items-center gap-10">
+        <span class="font-display text-sm font-bold tracking-[0.14em] uppercase sm:text-base">
+          {item}
+        </span>
+        <span class="text-sm text-[var(--signal)]" aria-hidden="true">✦</span>
+      </div>
+    ))}
+  </div>
+</div>

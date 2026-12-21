@@ -1,0 +1,167 @@
+---
+import { siteConfig } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-scrolled="false"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="group inline-flex items-center gap-2.5 text-[var(--ink)] transition-opacity hover:opacity-80"
+      aria-label={`${siteConfig.name} — Ir para início`}
+    >
+      <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--ink)] font-display text-sm font-extrabold tracking-tight text-[var(--canvas)] transition-transform duration-300 group-hover:rotate-[-4deg]">
+        S
+        <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--canvas)] bg-[var(--signal)]"></span>
+      </span>
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-base font-extrabold tracking-[-0.03em]">
+          {siteConfig.shortName}<span class="text-[var(--accent)]">.</span>
+        </span>
+        <span class="font-mono text-[10px] tracking-[0.16em] text-[var(--ink-muted)] uppercase">
+          SP · Digital
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+      {siteConfig.navLinks.slice(0, 4).map((link) => (
+        <a
+          href={link.href}
+          data-active={isActive(link.href) ? 'true' : 'false'}
+          class="nav-link-underline text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] data-[active=true]:text-[var(--ink)]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href="/contato"
+        class="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-semibold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] hover:shadow-lg hover:shadow-[var(--accent)]/20"
+      >
+        <span>Solicitar Diagnóstico</span>
+        <svg
+          class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-[var(--ink)] backdrop-blur md:hidden"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu-drawer"
+    >
+      <svg class="h-5 w-5" id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="8" x2="20" y2="8" />
+        <line x1="4" y1="16" x2="20" y2="16" />
+      </svg>
+      <svg class="hidden h-5 w-5" id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden border-b border-black/10 bg-[var(--canvas)]/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden"
+  >
+    <nav class="flex flex-col gap-1" aria-label="Menu mobile">
+      {siteConfig.navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'rounded-xl px-4 py-3 font-display text-lg font-semibold transition-colors',
+            isActive(link.href)
+              ? 'bg-[var(--surface)] text-[var(--accent)]'
+              : 'text-[var(--ink)] hover:bg-[var(--surface)]/70',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contato"
+        class="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3.5 text-sm font-semibold text-white"
+      >
+        <span>Solicitar Diagnóstico Grátis</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #site-header[data-scrolled='true'] {
+    background-color: rgba(246, 244, 239, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(17, 19, 21, 0.08);
+  }
+</style>
+
+<script>
+  function setupHeader() {
+    const header = document.getElementById('site-header');
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (header) {
+      const onScroll = () => {
+        header.dataset.scrolled = window.scrollY > 24 ? 'true' : 'false';
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    if (toggle && drawer && iconOpen && iconClose) {
+      toggle.onclick = () => {
+        const isOpen = !drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      };
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', setupHeader);
+</script>

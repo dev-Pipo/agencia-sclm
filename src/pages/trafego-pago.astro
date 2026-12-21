@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { siteConfig } from '../config/site';
+
+const platforms = [
+  {
+    badge: 'INTENCIONAL',
+    title: 'Google Ads (Pesquisa & Local)',
+    description: 'Apareça no exato momento em que clientes de São Paulo pesquisam pelo seu serviço. Foco total em palavras-chave com intenção real de compra.',
+    bullets: ['Campanhas de rede de pesquisa', 'Negativação contínua de termos ruins', 'Segmentação por bairros e raio em SP'],
+    accent: '#1B3BFF',
+  },
+  {
+    badge: 'DESCOBERTA',
+    title: 'Meta Ads (Instagram & Facebook)',
+    description: 'Anúncios visuais e diretos para gerar reconhecimento local, atrair público qualificado e levar visitantes direto para sua landing page ou contato.',
+    bullets: ['Estruturação de públicos e criativos', 'Testes A/B de mensagens e formatos', 'Remarketing para quem visitou o site'],
+    accent: '#D95D39',
+  },
+];
+
+const method = [
+  { step: '01', title: 'Rastreamento & Metas', text: 'Configuramos eventos de conversão para medir leads reais — nunca métricas de vaidade.' },
+  { step: '02', title: 'Segmentação Local SP', text: 'Direcionamento geográfico inteligente para evitar desperdício de verba fora da sua área de atendimento.' },
+  { step: '03', title: 'Página + Anúncio Alinhados', text: 'Mensagem do anúncio espelhada na landing page para elevar a taxa de conversão.' },
+  { step: '04', title: 'Relatórios Simples', text: 'Visão clara de investimento, cliques e contatos gerados para tomar decisões tranquilas.' },
+];
+
+const faqs = [
+  {
+    q: 'Qual o investimento mínimo em anúncios para começar?',
+    a: 'Definimos a verba de acordo com o seu nicho e região em São Paulo. Trabalhamos com orçamentos realistas para pequenas e médias empresas validarem retorno antes de escalar.',
+  },
+  {
+    q: 'O valor da gestão já inclui o dinheiro gasto no Google/Meta?',
+    a: 'Não. A verba de mídia é paga diretamente por você às plataformas (Google/Meta) com total transparência, separada da nossa taxa de gestão.',
+  },
+  {
+    q: 'Preciso ter um site novo antes de anunciar?',
+    a: 'Não é obrigatório, mas uma landing page rápida e focada em conversão reduz o custo por lead e aproveita muito melhor cada clique pago.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Gestão de Tráfego Pago em São Paulo (Google & Meta Ads) | ${siteConfig.name}`}
+  description="Campanhas estruturadas no Google Ads e Meta Ads para pequenas e médias empresas em São Paulo gerarem leads previsíveis."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-32 pb-20 sm:pt-36 sm:pb-24 arch-grid hairline-b">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="max-w-3xl">
+        <a
+          href="/"
+          data-reveal="hero"
+          class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--accent)]"
+        >
+          <span>← Voltar ao início</span>
+        </a>
+        <p data-reveal="hero" class="mt-6 font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+          SERVIÇO 02 / TRÁFEGO PAGO
+        </p>
+        <h1 data-reveal="hero" class="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]">
+          Anúncios sob medida para trazer <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">demanda real</span> em São Paulo.
+        </h1>
+        <p data-reveal="hero" class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+          Estruturamos campanhas no Google Ads e Meta Ads com foco geográfico e leitura clara de retorno. Sem promessas milagrosas — estratégia disciplinada para PMEs crescerem com previsibilidade.
+        </p>
+        <div data-reveal="hero" class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="#contato"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+          >
+            <span>Solicitar análise de campanhas</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/criacao-de-sites"
+            class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-black/30"
+          >
+            <span>Ver criação de sites</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms Grid -->
+  <section class="py-20 sm:py-24 hairline-b">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid gap-7 lg:grid-cols-2">
+        {platforms.map((platform, idx) => (
+          <article
+            data-reveal="scroll"
+            data-delay={String(idx * 0.08)}
+            class="flex flex-col justify-between rounded-[28px] border border-black/10 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(17,19,21,0.14)] sm:p-10"
+          >
+            <div>
+              <span
+                class="inline-flex items-center rounded-full px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase"
+                style={`background-color: ${platform.accent};`}
+              >
+                {platform.badge}
+              </span>
+              <h2 class="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+                {platform.title}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+                {platform.description}
+              </p>
+              <ul class="mt-6 space-y-2.5 border-t border-black/8 pt-6 text-sm text-[var(--ink)]">
+                {platform.bullets.map((bullet) => (
+                  <li class="flex items-center gap-2.5">
+                    <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${platform.accent};`}></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology Dark Band -->
+  <section class="bg-[var(--ink)] py-20 text-[var(--canvas)] sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="max-w-2xl" data-reveal="scroll">
+        <p class="font-mono text-[11px] tracking-[0.16em] text-[#9EB0FF] uppercase">
+          Metodologia orientada a dados
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">
+          Cada etapa pensada para proteger o seu <span class="font-editorial font-normal text-[1.12em] text-[#9EB0FF]">orçamento.</span>
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {method.map((item, idx) => (
+          <div
+            data-reveal="scroll"
+            data-delay={String(idx * 0.06)}
+            class="rounded-2xl border border-white/12 bg-white/[0.04] p-6"
+          >
+            <span class="font-mono text-xs text-[#9EB0FF]">{item.step}</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-white">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/65">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 sm:py-24 hairline-b">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8 lg:px-10">
+      <div class="text-center" data-reveal="scroll">
+        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+          Perguntas frequentes
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
+          Dúvidas sobre tráfego pago
+        </h2>
+      </div>
+
+      <div class="mt-12 space-y-3" data-reveal="scroll" data-delay="0.08">
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl border border-black/10 bg-white px-6 py-5 transition-colors open:border-[var(--accent)]/40">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-[var(--ink)]">
+              <span>{faq.q}</span>
+              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-xl font-normal leading-none text-[var(--ink)]">
+                +
+              </span>
+            </summary>
+            <p class="mt-4 pr-8 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactSection preselectedService="trafego-pago" />
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import { siteConfig } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-[var(--ink)] text-[var(--canvas)]">
+  <div class="arch-grid-dark pointer-events-none absolute inset-0 opacity-50"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8 lg:px-10 lg:pt-24">
+    <!-- Top row -->
+    <div class="grid gap-12 pb-16 lg:grid-cols-12 hairline-dark-b">
+      <div class="lg:col-span-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-white/80 uppercase">
+          <span class="signal-dot"></span>
+          <span>{siteConfig.regionLabel}</span>
+        </div>
+        <h2 class="mt-6 max-w-md font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
+          Vamos tirar o seu site do comum e <span class="font-editorial text-[1.12em] text-[#9EB0FF]">atrair clientes</span> de verdade.
+        </h2>
+        <div class="mt-7">
+          <a
+            href="/contato"
+            class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[var(--accent-hover)]"
+          >
+            <span>Pedir protótipo inicial grátis</span>
+            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-12">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Navegação</p>
+          <ul class="mt-5 space-y-3 text-sm text-white/75">
+            {siteConfig.navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Serviços</p>
+          <ul class="mt-5 space-y-3 text-sm text-white/75">
+            {siteConfig.services.map((service) => (
+              <li>
+                <a href={service.href} class="transition-colors hover:text-white">
+                  {service.shortTitle}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1">
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Contato</p>
+          <ul class="mt-5 space-y-3 text-sm text-white/75">
+            <li>
+              <a href={`mailto:${siteConfig.email}`} class="break-all transition-colors hover:text-white">
+                {siteConfig.email}
+              </a>
+            </li>
+            <li class="text-white/55">{siteConfig.city}</li>
+            <li class="font-mono text-[11px] text-white/40 uppercase">
+              Atendimento remoto & presencial SP
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oversized editorial wordmark -->
+    <div class="select-none py-10 sm:py-12">
+      <p class="font-display text-[clamp(3.2rem,12.5vw,10.5rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-white/[0.92]">
+        AGÊNCIA <span class="font-editorial font-normal text-[#9EB0FF]">SCLM</span><span class="text-[var(--signal)]">.</span>
+      </p>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col items-start justify-between gap-4 pt-6 text-xs text-white/50 hairline-dark-t sm:flex-row sm:items-center">
+      <p>© {year} {siteConfig.name}. Protótipo conceitual v1.0 · Todos os direitos reservados.</p>
+      <p class="font-mono text-[11px] tracking-[0.12em] uppercase">
+        Feito com Astro · Tailwind · GSAP
+      </p>
+    </div>
+  </div>
+</footer>

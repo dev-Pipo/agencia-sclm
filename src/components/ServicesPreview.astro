@@ -1,0 +1,149 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<section class="relative py-24 sm:py-28 lg:py-32 hairline-b">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <!-- Section Header -->
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal="scroll">
+        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+          01 / O QUE FAZEMOS
+        </p>
+        <h2 class="mt-4 font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
+          Três frentes diretas para <span class="font-editorial font-normal text-[1.12em]">crescer</span> no digital.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:justify-self-end" data-reveal="scroll" data-delay="0.08">
+        <p class="max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
+          Sem pacotes genéricos de "marketing de tudo". Focamos exatamente no que gera presença profissional e demanda comercial para PMEs em São Paulo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Asymmetric Editorial Cards Grid -->
+    <div class="mt-14 grid gap-6 lg:grid-cols-12">
+      {siteConfig.services.map((service, index) => (
+        <article
+          data-reveal="scroll"
+          data-delay={String(index * 0.08)}
+          class:list={[
+            'group relative flex flex-col justify-between rounded-[28px] p-7 transition-all duration-500 sm:p-9',
+            service.featured
+              ? 'bg-[var(--ink)] text-[var(--canvas)] shadow-[0_24px_60px_-20px_rgba(17,19,21,0.3)] lg:col-span-12 lg:flex-row lg:items-center lg:gap-12'
+              : 'border border-black/10 bg-white hover:-translate-y-1.5 hover:border-black/20 hover:shadow-[0_24px_50px_-20px_rgba(17,19,21,0.14)] lg:col-span-6',
+          ]}
+        >
+          <div class:list={[service.featured ? 'lg:max-w-2xl' : '']}>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span
+                  class:list={[
+                    'font-mono text-xs font-medium tracking-[0.12em]',
+                    service.featured ? 'text-[#9EB0FF]' : 'text-[var(--accent)]',
+                  ]}
+                >
+                  {service.number} /
+                </span>
+                <span
+                  class:list={[
+                    'font-mono text-[11px] tracking-[0.12em] uppercase',
+                    service.featured ? 'text-white/60' : 'text-[var(--ink-muted)]',
+                  ]}
+                >
+                  {service.tagline}
+                </span>
+              </div>
+              {service.featured && (
+                <span class="rounded-full bg-[var(--signal)]/20 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-[#FF9B7D] uppercase">
+                  Mais procurado
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-6 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-3xl">
+              {service.title}
+            </h3>
+
+            <p
+              class:list={[
+                'mt-4 text-sm leading-relaxed sm:text-base',
+                service.featured ? 'text-white/70' : 'text-[var(--ink-muted)]',
+              ]}
+            >
+              {service.description}
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              {service.tags.map((tag) => (
+                <span
+                  class:list={[
+                    'rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.06em] uppercase',
+                    service.featured
+                      ? 'border border-white/15 bg-white/5 text-white/80'
+                      : 'bg-[var(--surface)] text-[var(--ink)]',
+                  ]}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div
+            class:list={[
+              'mt-8 flex items-end justify-between gap-6 pt-6',
+              service.featured
+                ? 'border-t border-white/12 lg:mt-0 lg:shrink-0 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0'
+                : 'border-t border-black/10',
+            ]}
+          >
+            <div class:list={[service.featured ? 'lg:text-right' : '']}>
+              <p
+                class:list={[
+                  'font-display text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl',
+                  service.featured ? 'text-[#9EB0FF]' : 'text-[var(--ink)]',
+                ]}
+              >
+                {service.metric}
+              </p>
+              <p
+                class:list={[
+                  'mt-1 text-xs',
+                  service.featured ? 'text-white/55' : 'text-[var(--ink-muted)]',
+                ]}
+              >
+                {service.metricLabel}
+              </p>
+            </div>
+
+            <a
+              href={service.href}
+              class:list={[
+                'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300',
+                service.featured
+                  ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
+                  : 'bg-[var(--canvas)] text-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--canvas)]',
+              ]}
+            >
+              <span>{service.ctaLabel}</span>
+              <svg
+                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

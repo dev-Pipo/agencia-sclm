@@ -1,0 +1,264 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = `${siteConfig.name} — Sites de Alta Performance & Tráfego Pago em São Paulo`,
+  description = siteConfig.description,
+  image = '/og-default.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUrl);
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.siteUrl,
+  email: siteConfig.email,
+  areaServed: {
+    '@type': 'City',
+    name: 'São Paulo',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'São Paulo',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  serviceType: [
+    'Criação de Sites',
+    'Landing Pages',
+    'Gestão de Tráfego Pago',
+    'Google Ads',
+    'Meta Ads',
+    'SEO Local',
+  ],
+};
+
+const whatsappHref = siteConfig.features.whatsAppNumber
+  ? `https://wa.me/${siteConfig.features.whatsAppNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+      siteConfig.features.whatsAppMessage
+    )}`
+  : '#';
+---
+
+<!doctype html>
+<html lang={siteConfig.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(image, Astro.site ?? siteConfig.siteUrl)} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Favicon (minimal inline SVG) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='%23F6F4EF' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='24' cy='9' r='3' fill='%23D95D39'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
+    <ClientRouter />
+
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-ready');
+      }
+    </script>
+  </head>
+  <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-white">
+    <Navbar />
+    <main id="main-content" class="min-h-screen">
+      <slot />
+    </main>
+    <Footer />
+
+    {siteConfig.features.enableWhatsApp && (
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar pelo WhatsApp"
+        class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/15 transition-transform duration-300 hover:-translate-y-0.5 hover:scale-[1.02]"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+          <path d="M12.004 2C6.486 2 2 6.486 2 12.004c0 1.764.46 3.485 1.335 5.002L2 22l5.125-1.318a9.958 9.958 0 0 0 4.879 1.275c5.518 0 10.004-4.486 10.004-10.004C22.008 6.435 17.522 2 12.004 2zm0 18.215a8.18 8.18 0 0 1-4.175-1.143l-.299-.177-3.105.798.828-3.027-.195-.31a8.174 8.174 0 0 1-1.265-4.352c0-4.528 3.684-8.211 8.211-8.211 4.528 0 8.211 3.683 8.211 8.211 0 4.528-3.683 8.211-8.211 8.211z" />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    )}
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      let activeCtx: gsap.Context | null = null;
+
+      function initMotion() {
+        if (activeCtx) {
+          activeCtx.revert();
+          activeCtx = null;
+        }
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          });
+          return;
+        }
+
+        document.documentElement.classList.add('js-ready');
+
+        activeCtx = gsap.context(() => {
+          // Immediate hero entrance stagger
+          const heroItems = document.querySelectorAll<HTMLElement>('[data-reveal="hero"]');
+          if (heroItems.length > 0) {
+            gsap.to(heroItems, {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'power3.out',
+              stagger: 0.08,
+              clearProps: 'transform',
+            });
+          }
+
+          // Scroll-triggered reveals
+          const scrollItems = document.querySelectorAll<HTMLElement>('[data-reveal="scroll"]');
+          scrollItems.forEach((el) => {
+            const delay = Number(el.dataset.delay ?? 0);
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              delay,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+            });
+          });
+
+          // Process timeline progress bar
+          const timelineBar = document.querySelector<HTMLElement>('[data-process-bar]');
+          const timelineWrap = document.querySelector<HTMLElement>('[data-process-section]');
+          if (timelineBar && timelineWrap) {
+            gsap.fromTo(
+              timelineBar,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: timelineWrap,
+                  start: 'top 72%',
+                  end: 'bottom 68%',
+                  scrub: 0.4,
+                },
+              }
+            );
+          }
+
+          // Animated Lighthouse ring inside Hero bento
+          const gaugeCircle = document.querySelector<SVGCircleElement>('[data-gauge-ring]');
+          if (gaugeCircle) {
+            const circumference = 2 * Math.PI * 34;
+            gsap.fromTo(
+              gaugeCircle,
+              { strokeDashoffset: circumference },
+              {
+                strokeDashoffset: circumference * 0.02,
+                duration: 1.5,
+                delay: 0.35,
+                ease: 'power3.out',
+              }
+            );
+          }
+
+          // Subtle numeric counters
+          document.querySelectorAll<HTMLElement>('[data-count-to]').forEach((el) => {
+            const target = Number(el.dataset.countTo ?? 0);
+            const suffix = el.dataset.countSuffix ?? '';
+            const decimals = Number(el.dataset.countDecimals ?? 0);
+            const state = { val: 0 };
+
+            gsap.to(state, {
+              val: target,
+              duration: 1.35,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 90%',
+                once: true,
+              },
+              onUpdate: () => {
+                el.textContent = `${state.val.toFixed(decimals)}${suffix}`;
+              },
+            });
+          });
+        });
+
+        ScrollTrigger.refresh();
+      }
+
+      document.addEventListener('astro:before-swap', () => {
+        if (activeCtx) {
+          activeCtx.revert();
+          activeCtx = null;
+        }
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      });
+
+      document.addEventListener('astro:page-load', initMotion);
+    </script>
+  </body>
+</html>
