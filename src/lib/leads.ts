@@ -4,40 +4,56 @@ export interface LeadPayload {
   email?: string;
   service: 'criacao-de-sites' | 'trafego-pago' | 'pack-combinado' | 'outro';
   message?: string;
-  website?: string; // Honeypot field
+  /** Honeypot anti-spam field — must stay empty for real users */
+  website?: string;
 }
 
-export interface LeadResult {
+export interface LeadSubmitResult {
   ok: boolean;
-  mode: 'prototype' | 'supabase';
   error?: string;
 }
 
 /**
- * Prototype lead submission handler.
+ * Envia o lead para a Cloudflare Pages Function (/api/leads),
+ * que encaminha de forma segura para o Google Sheets (aba "Leads")
+ * e dispara o e-mail em português para Benicio e Scala.
  *
- * TODO (Phase 2 — Supabase integration):
- * 1. Create an Astro API route at `src/pages/api/leads.ts` (with SSR/serverless adapter).
- * 2. Install `@supabase/supabase-js` and configure `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
- * 3. Validate payload server-side, verify honeypot is empty, and insert into the `leads` table.
- * 4. Optional: trigger email notification via Resend or webhook.
- * 5. Replace the simulated delay below with `fetch('/api/leads', { method: 'POST', ... })`.
+ * Em ambiente local (npm run dev / GitHub Pages), faz fallback seguro para simulação.
  */
-export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
-  // Basic honeypot protection
+export async function submitLead(payload: LeadPayload): Promise<LeadSubmitResult> {
   if (payload.website && payload.website.trim().length > 0) {
-    return { ok: true, mode: 'prototype' };
+    return { ok: true };
   }
 
-  // Simulated network latency for prototype UX
-  await new Promise((resolve) => setTimeout(resolve, 750));
-
-  if (typeof window !== 'undefined') {
-    console.info('[Agência SCLM · Prototype Lead]', {
-      ...payload,
-      submittedAt: new Date().toISOString(),
+  try {
+    const response = await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
     });
-  }
 
-  return { ok: true, mode: 'prototype' };
+    // If running on static preview (GitHub Pages / local dev without Cloudflare Functions)
+    if (response.status === 404 || response.status === 405) {
+      console.info('[Agência SCLM · Modo local/estático] Lead capturado:', {
+        ...payload,
+        submittedAt: new Date().toISOString(),
+      });
+      return { ok: true };
+    }
+
+    const data = (await response.json().catch(() => ({}))) as LeadSubmitResult;
+    if (!response.ok || data.ok === false) {
+      return {
+        ok: false,
+        error: data.error ?? 'Não foi possível enviar agora. Tente novamente em instantes.',
+      };
+    }
+
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: 'Sem conexão no momento. Verifique sua internet e tente novamente.',
+    };
+  }
 }

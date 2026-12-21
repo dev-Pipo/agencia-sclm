@@ -57,6 +57,17 @@ const whatsappHref = siteConfig.features.whatsAppNumber
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZNCXQK7"></script>
+    <!-- End Google Tag Manager -->
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -96,6 +107,16 @@ const whatsappHref = siteConfig.features.whatsAppNumber
     </script>
   </head>
   <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--canvas)]">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PZNCXQK7"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <!-- Top Scroll Progress Indicator -->
     <div
       id="sclm-scroll-progress"
@@ -377,7 +398,19 @@ const whatsappHref = siteConfig.features.whatsAppNumber
 
       document.addEventListener('astro:before-swap', cleanupMotion);
 
-      document.addEventListener('astro:page-load', initMotion);
+      let hasTrackedInitialLoad = false;
+      document.addEventListener('astro:page-load', () => {
+        initMotion();
+        if (hasTrackedInitialLoad) {
+          (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+            event: 'page_view',
+            page_path: window.location.pathname + window.location.search,
+            page_title: document.title,
+          });
+        } else {
+          hasTrackedInitialLoad = true;
+        }
+      });
     </script>
   </body>
 </html>
