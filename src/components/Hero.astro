@@ -4,14 +4,14 @@ import { withBase } from '../lib/url';
 ---
 
 <section class="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 arch-grid hairline-b">
-  <!-- Subtle ambient radial tint -->
+  <!-- Subtle living ambient spotlights -->
   <div
-    class="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full opacity-[0.14] blur-3xl"
+    class="hero-living-spotlight pointer-events-none absolute -top-24 right-[-10%] h-[540px] w-[540px] rounded-full opacity-[0.14] blur-3xl"
     style="background: radial-gradient(circle, #1B3BFF 0%, transparent 70%);"
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute bottom-0 left-[-8%] h-[360px] w-[360px] rounded-full opacity-[0.10] blur-3xl"
+    class="hero-living-spotlight-warm pointer-events-none absolute bottom-0 left-[-8%] h-[380px] w-[380px] rounded-full opacity-[0.11] blur-3xl"
     style="background: radial-gradient(circle, #D95D39 0%, transparent 70%);"
     aria-hidden="true"
   ></div>
@@ -30,23 +30,23 @@ import { withBase } from '../lib/url';
         </div>
 
         <h1
-          class="hero-rise hero-rise-2 mt-7 font-display text-[clamp(2.8rem,6.3vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+          class="mt-7 font-display text-[clamp(2.7rem,6vw,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
         >
-          Sites que <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">passam confiança</span> e anúncios que trazem <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes.</span>
+          Ajudamos o seu negócio a <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">crescer</span> e conquistar mais <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes no digital.</span>
         </h1>
 
         <p
           class="hero-rise hero-rise-3 mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
         >
-          Criamos páginas modernas que abrem rápido no celular e combinamos com campanhas no
+          Somos o seu parceiro para vender mais pela internet: criamos sites modernos que abrem rápido no celular e campanhas no
           <strong class="font-semibold text-[var(--ink)]">Google</strong> e no
-          <strong class="font-semibold text-[var(--ink)]">Instagram</strong> para pequenos e médios negócios venderem mais todos os dias.
+          <strong class="font-semibold text-[var(--ink)]">Instagram</strong> pensadas para trazer pedidos de orçamento todos os dias.
         </p>
 
         <div class="hero-rise hero-rise-4 mt-9 flex flex-wrap items-center gap-4">
           <a
             href="#contato"
-            class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-[var(--accent)]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+            class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-[var(--accent)]/20 transition-colors duration-300 hover:bg-[var(--accent-hover)]"
           >
             <span>Solicitar protótipo grátis</span>
             <svg
@@ -66,12 +66,27 @@ import { withBase } from '../lib/url';
 
           <a
             href={withBase('/projetos')}
-            class="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-4 text-sm font-semibold text-[var(--ink)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-black/30 hover:bg-white"
+            class="magnetic-btn group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-4 text-sm font-semibold text-[var(--ink)] backdrop-blur-sm transition-colors duration-300 hover:border-black/30 hover:bg-white"
           >
             <span>Ver exemplos de projetos</span>
             <span class="font-mono text-xs text-[var(--ink-muted)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
           </a>
         </div>
+
+        <!-- Free prototype reassurance -->
+        <p class="hero-rise hero-rise-4 mt-4 inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] sm:text-[13px]">
+          <span
+            class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700"
+            aria-hidden="true"
+          >
+            <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <span>
+            <strong class="font-semibold text-[var(--ink)]">100% grátis e sem compromisso</strong> · Veja uma ideia visual do seu site antes de decidir investir
+          </span>
+        </p>
 
         <!-- Micro proof strip -->
         <div
@@ -146,13 +161,13 @@ import { withBase } from '../lib/url';
                     Em alta
                   </span>
                 </div>
-                <div class="mt-4 flex h-16 items-end gap-2" aria-hidden="true">
-                  <div class="h-[34%] flex-1 rounded-t-md bg-black/10"></div>
-                  <div class="h-[48%] flex-1 rounded-t-md bg-black/10"></div>
-                  <div class="h-[42%] flex-1 rounded-t-md bg-black/15"></div>
-                  <div class="h-[66%] flex-1 rounded-t-md bg-[var(--accent)]/45"></div>
-                  <div class="h-[78%] flex-1 rounded-t-md bg-[var(--accent)]/70"></div>
-                  <div class="h-[100%] flex-1 rounded-t-md bg-[var(--accent)]"></div>
+                <div class="mt-4 flex h-16 items-end gap-2" data-hero-chart aria-hidden="true">
+                  <div data-hero-bar class="h-[34%] flex-1 origin-bottom rounded-t-md bg-black/10"></div>
+                  <div data-hero-bar class="h-[48%] flex-1 origin-bottom rounded-t-md bg-black/10"></div>
+                  <div data-hero-bar class="h-[42%] flex-1 origin-bottom rounded-t-md bg-black/15"></div>
+                  <div data-hero-bar class="h-[66%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]/45"></div>
+                  <div data-hero-bar class="h-[78%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]/70"></div>
+                  <div data-hero-bar class="h-[100%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]"></div>
                 </div>
               </div>
             </div>
@@ -192,7 +207,17 @@ import { withBase } from '../lib/url';
 </section>
 
 <script>
+  let heroParallaxAbort: AbortController | null = null;
+
+  function cleanupHeroParallax() {
+    if (heroParallaxAbort) {
+      heroParallaxAbort.abort();
+      heroParallaxAbort = null;
+    }
+  }
+
   function setupHeroParallax() {
+    cleanupHeroParallax();
     const bento = document.getElementById('hero-bento');
     if (!bento) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -201,17 +226,29 @@ import { withBase } from '../lib/url';
     const card = bento.firstElementChild as HTMLElement | null;
     if (!card) return;
 
-    bento.addEventListener('pointermove', (e) => {
-      const rect = bento.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-    });
+    heroParallaxAbort = new AbortController();
+    const { signal } = heroParallaxAbort;
 
-    bento.addEventListener('pointerleave', () => {
-      card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
-    });
+    bento.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = bento.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      },
+      { signal }
+    );
+
+    bento.addEventListener(
+      'pointerleave',
+      () => {
+        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+      },
+      { signal }
+    );
   }
 
+  document.addEventListener('astro:before-swap', cleanupHeroParallax);
   document.addEventListener('astro:page-load', setupHeroParallax);
 </script>

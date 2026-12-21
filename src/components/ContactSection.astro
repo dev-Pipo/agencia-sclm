@@ -7,6 +7,29 @@ interface Props {
 }
 
 const { preselectedService = '', compactTop = false } = Astro.props;
+
+const serviceOptions = [
+  {
+    value: 'pack-combinado',
+    label: 'Pacote Completo (Site + Anúncios)',
+  },
+  {
+    value: 'criacao-de-sites',
+    label: 'Criação de Site',
+  },
+  {
+    value: 'trafego-pago',
+    label: 'Anúncios Pagos',
+  },
+  {
+    value: 'outro',
+    label: 'Ainda estou avaliando',
+  },
+] as const;
+
+const defaultService = serviceOptions.some((opt) => opt.value === preselectedService)
+  ? preselectedService
+  : 'pack-combinado';
 ---
 
 <section
@@ -30,7 +53,25 @@ const { preselectedService = '', compactTop = false } = Astro.props;
           Conte rapidamente sobre o seu negócio. Analisamos sua presença atual e retornamos com uma proposta clara — sem textos robóticos e sem enrolação.
         </p>
 
-        <div class="mt-10 space-y-5 pt-8 hairline-t">
+        <div class="mt-6 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.05] p-4 sm:p-5">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">
+                100% gratuito e sem compromisso
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Você vê a proposta visual antes de decidir investir, sem letras miúdas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-5 pt-8 hairline-t">
           <div class="flex items-start gap-3.5">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--ink)]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,120 +119,123 @@ const { preselectedService = '', compactTop = false } = Astro.props;
       <div class="lg:col-span-7" data-reveal="scroll" data-delay="0.1">
         <div class="rounded-[30px] border border-black/10 bg-white p-6 shadow-[0_28px_70px_-28px_rgba(17,19,21,0.16)] sm:p-10">
           <!-- Form -->
-          <form id="sclm-lead-form" class="space-y-5" novalidate data-preselected={preselectedService}>
+          <form id="sclm-lead-form" class="space-y-6" novalidate data-preselected={preselectedService}>
             <!-- Honeypot anti-spam -->
             <div class="hidden" aria-hidden="true">
               <label for="lead-website">Não preencha este campo</label>
               <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
 
+            <!-- Row 1: Tactile full-width selectable service pills -->
+            <fieldset class="m-0 mb-2 border-x-0 border-t-0 border-b border-black/8 p-0 pb-6">
+              <legend class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                Como podemos ajudar seu negócio?
+              </legend>
+              <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {serviceOptions.map((option) => (
+                  <label class="group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 transition-all duration-200 hover:border-black/25 hover:bg-white has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent)]/[0.07] has-[:checked]:ring-1 has-[:checked]:ring-[var(--accent)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]">
+                    <input
+                      type="radio"
+                      name="service"
+                      value={option.value}
+                      checked={option.value === defaultService}
+                      class="peer sr-only"
+                    />
+                    <span class="text-sm font-medium leading-snug text-[var(--ink)] peer-checked:font-semibold">
+                      {option.label}
+                    </span>
+                    <span
+                      class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-black/20 bg-white text-transparent transition-all duration-200 peer-checked:border-[var(--accent)] peer-checked:bg-[var(--accent)] peer-checked:text-white"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <!-- Row 2: Name + WhatsApp/Phone -->
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
                 <label for="lead-name" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                  Nome *
+                  Seu nome *
                 </label>
                 <input
                   id="lead-name"
                   name="name"
                   type="text"
                   required
-                  placeholder="Seu nome"
-                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
-                />
-              </div>
-
-              <div>
-                <label for="lead-company" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                  Empresa / Negócio *
-                </label>
-                <input
-                  id="lead-company"
-                  name="company"
-                  type="text"
-                  required
-                  placeholder="Ex.: Clínica Vida SP"
-                  class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
-                />
-              </div>
-            </div>
-
-            <div class="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label for="lead-email" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                  E-mail *
-                </label>
-                <input
-                  id="lead-email"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="voce@empresa.com.br"
+                  autocomplete="name"
+                  placeholder="Como podemos te chamar?"
                   class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
                 />
               </div>
 
               <div>
                 <label for="lead-phone" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                  Telefone / WhatsApp *
+                  WhatsApp ou telefone *
                 </label>
                 <input
                   id="lead-phone"
                   name="phone"
                   type="tel"
                   required
+                  autocomplete="tel"
                   placeholder="(11) 99999-0000"
                   class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
                 />
               </div>
             </div>
 
+            <!-- Row 3: Optional E-mail -->
             <div>
-              <label for="lead-service" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                Interesse principal *
+              <label for="lead-email" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                E-mail (opcional)
               </label>
-              <select
-                id="lead-service"
-                name="service"
-                required
-                class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
-              >
-                <option value="pack-combinado">Pack Combinado (Site + Tráfego Pago)</option>
-                <option value="criacao-de-sites">Criação de Site ou Landing Page</option>
-                <option value="trafego-pago">Gestão de Tráfego Pago (Google / Meta Ads)</option>
-                <option value="outro">Ainda estou avaliando opções</option>
-              </select>
+              <input
+                id="lead-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="voce@exemplo.com.br"
+                class="mt-2 w-full rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+              />
             </div>
 
+            <!-- Row 4: Optional Idea -->
             <div>
               <label for="lead-message" class="block font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                Conte brevemente sobre o projeto
+                Conte sua ideia (opcional)
               </label>
               <textarea
                 id="lead-message"
                 name="message"
-                rows="4"
-                placeholder="Qual o seu objetivo principal? Já possui site ou anúncios rodando?"
-                class="mt-2 w-full resize-none rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
+                rows="2"
+                placeholder="Ex.: quero um site rápido para receber pedidos no WhatsApp"
+                class="mt-2 w-full resize-none rounded-xl border border-black/12 bg-[var(--canvas)]/60 px-4 py-3 text-sm text-[var(--ink)] placeholder:text-black/35 outline-none transition-colors focus:border-[var(--accent)] focus:bg-white"
               ></textarea>
             </div>
 
             <p id="sclm-form-error" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
 
-            <div class="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-              <p class="text-xs text-[var(--ink-muted)]">
-                Seus dados são usados apenas para responder à sua solicitação.
-              </p>
+            <div class="space-y-3 pt-2">
               <button
                 id="sclm-form-submit"
                 type="submit"
-                class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-7 py-4 text-sm font-semibold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                class="magnetic-btn inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-7 py-4 text-sm font-semibold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span id="sclm-submit-label">Enviar solicitação</span>
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <span id="sclm-submit-label">Enviar e conversar sobre meu projeto</span>
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </button>
+              <p class="text-center text-xs text-[var(--ink-muted)]">
+                Seus dados são usados apenas para responder à sua solicitação.
+              </p>
             </div>
           </form>
 
@@ -235,17 +279,23 @@ const { preselectedService = '', compactTop = false } = Astro.props;
     const submitLabel = document.getElementById('sclm-submit-label');
     const successBox = document.getElementById('sclm-form-success');
     const resetBtn = document.getElementById('sclm-form-reset');
-    const serviceSelect = document.getElementById('lead-service') as HTMLSelectElement | null;
 
     if (!form || !errorBox || !submitBtn || !submitLabel || !successBox || !resetBtn) return;
 
+    const serviceRadios = Array.from(
+      form.querySelectorAll<HTMLInputElement>('input[name="service"]')
+    );
+
+    const applyPreselectedService = () => {
+      const params = new URLSearchParams(window.location.search);
+      const desiredService = params.get('servico') || form.dataset.preselected || '';
+      if (!desiredService) return;
+      const matchingRadio = serviceRadios.find((radio) => radio.value === desiredService);
+      if (matchingRadio) matchingRadio.checked = true;
+    };
+
     // Support query param pre-selection (?servico=...)
-    const params = new URLSearchParams(window.location.search);
-    const desiredService = params.get('servico') || form.dataset.preselected || '';
-    if (serviceSelect && desiredService) {
-      const valid = Array.from(serviceSelect.options).some((opt) => opt.value === desiredService);
-      if (valid) serviceSelect.value = desiredService;
-    }
+    applyPreselectedService();
 
     form.onsubmit = async (event) => {
       event.preventDefault();
@@ -253,21 +303,20 @@ const { preselectedService = '', compactTop = false } = Astro.props;
 
       const data = new FormData(form);
       const name = String(data.get('name') ?? '').trim();
-      const company = String(data.get('company') ?? '').trim();
-      const email = String(data.get('email') ?? '').trim();
       const phone = String(data.get('phone') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
       const service = String(data.get('service') ?? 'pack-combinado') as LeadPayload['service'];
       const message = String(data.get('message') ?? '').trim();
       const website = String(data.get('website') ?? '').trim();
 
-      if (!name || !company || !email || !phone) {
-        errorBox.textContent = 'Por favor, preencha os campos obrigatórios marcados com *.';
+      if (!name || !phone) {
+        errorBox.textContent = 'Por favor, informe seu nome e WhatsApp ou telefone.';
         errorBox.classList.remove('hidden');
         return;
       }
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorBox.textContent = 'Informe um endereço de e-mail válido.';
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorBox.textContent = 'Informe um endereço de e-mail válido ou deixe o campo em branco.';
         errorBox.classList.remove('hidden');
         return;
       }
@@ -275,10 +324,17 @@ const { preselectedService = '', compactTop = false } = Astro.props;
       submitBtn.disabled = true;
       submitLabel.textContent = 'Enviando...';
 
-      const result = await submitLead({ name, company, email, phone, service, message, website });
+      const result = await submitLead({
+        name,
+        phone,
+        email: email || undefined,
+        service,
+        message: message || undefined,
+        website,
+      });
 
       submitBtn.disabled = false;
-      submitLabel.textContent = 'Enviar solicitação';
+      submitLabel.textContent = 'Enviar e conversar sobre meu projeto';
 
       if (!result.ok) {
         errorBox.textContent = result.error ?? 'Não foi possível enviar agora. Tente novamente.';
@@ -292,6 +348,7 @@ const { preselectedService = '', compactTop = false } = Astro.props;
 
     resetBtn.onclick = () => {
       form.reset();
+      applyPreselectedService();
       successBox.classList.add('hidden');
       form.classList.remove('hidden');
     };

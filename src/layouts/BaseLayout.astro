@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.name} — Sites de Alta Performance & Tráfego Pago em São Paulo`,
+  title = `${siteConfig.name} — Sites Profissionais & Anúncios para Fazer seu Negócio Crescer`,
   description = siteConfig.description,
   image = '/og-default.png',
 } = Astro.props;
@@ -144,33 +144,93 @@ const whatsappHref = siteConfig.features.whatsAppNumber
       gsap.registerPlugin(ScrollTrigger);
 
       let activeCtx: gsap.Context | null = null;
+      let interactionAbort: AbortController | null = null;
 
-      function initMotion() {
+      function cleanupMotion() {
+        if (interactionAbort) {
+          interactionAbort.abort();
+          interactionAbort = null;
+        }
         if (activeCtx) {
           activeCtx.revert();
           activeCtx = null;
         }
         ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      }
+
+      function initMotion() {
+        cleanupMotion();
 
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (prefersReduced) {
-          document.querySelectorAll<HTMLElement>('[data-reveal], [data-drop-card]').forEach((el) => {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-          });
+          document.documentElement.classList.remove('js-ready');
+          document
+            .querySelectorAll<HTMLElement>('[data-reveal], [data-card-reveal], [data-hero-bar]')
+            .forEach((el) => {
+              el.style.opacity = '1';
+              el.style.transform = 'none';
+            });
           return;
         }
 
         document.documentElement.classList.add('js-ready');
+        interactionAbort = new AbortController();
+        const { signal } = interactionAbort;
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
         // Pointer spotlight on tactile cards
-        if (window.matchMedia('(pointer: fine)').matches) {
+        if (isFinePointer) {
           document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
-            card.onpointermove = (e) => {
-              const rect = card.getBoundingClientRect();
-              card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-              card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-            };
+            card.addEventListener(
+              'pointermove',
+              (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+              },
+              { signal }
+            );
+          });
+
+          // Magnetic CTA buttons (subtle cursor-tracking pull + smooth spring return)
+          document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((btn) => {
+            const maxOffset = 10;
+            const strength = 0.22;
+
+            btn.addEventListener(
+              'pointermove',
+              (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+                const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+                const clampedX = Math.max(-maxOffset, Math.min(maxOffset, dx));
+                const clampedY = Math.max(-maxOffset, Math.min(maxOffset, dy));
+
+                gsap.to(btn, {
+                  x: clampedX,
+                  y: clampedY,
+                  duration: 0.32,
+                  ease: 'power2.out',
+                  overwrite: 'auto',
+                });
+              },
+              { signal }
+            );
+
+            btn.addEventListener(
+              'pointerleave',
+              () => {
+                gsap.to(btn, {
+                  x: 0,
+                  y: 0,
+                  duration: 0.72,
+                  ease: 'elastic.out(1, 0.45)',
+                  overwrite: 'auto',
+                  clearProps: 'transform',
+                });
+              },
+              { signal }
+            );
           });
         }
 
@@ -194,53 +254,78 @@ const whatsappHref = siteConfig.features.whatsAppNumber
             );
           }
 
-          // Dramatic drop-in from above choreography for Services & Demos cards
-          document.querySelectorAll<HTMLElement>('[data-drop-group]').forEach((group) => {
-            const cards = group.querySelectorAll<HTMLElement>('[data-drop-card]');
+          // Hero mini conversion bar-chart growth
+          const heroBars = document.querySelectorAll<HTMLElement>('[data-hero-bar]');
+          if (heroBars.length > 0) {
+            gsap.fromTo(
+              heroBars,
+              {
+                scaleY: 0.12,
+                opacity: 0.45,
+                transformOrigin: 'bottom center',
+              },
+              {
+                scaleY: 1,
+                opacity: 1,
+                duration: 0.85,
+                ease: 'power3.out',
+                stagger: 0.08,
+                delay: 0.15,
+                clearProps: 'transform,opacity',
+              }
+            );
+          }
+
+          // Fast, silky upward fade-in for Services & Demos cards (no CSS transition conflict)
+          document.querySelectorAll<HTMLElement>('[data-card-group]').forEach((group) => {
+            const cards = group.querySelectorAll<HTMLElement>('[data-card-reveal]');
             if (cards.length === 0) return;
 
             gsap.fromTo(
               cards,
               {
                 opacity: 0,
-                y: -64,
-                scale: 0.95,
-                rotateX: 8,
-                transformOrigin: 'top center',
+                y: 14,
               },
               {
                 opacity: 1,
                 y: 0,
-                scale: 1,
-                rotateX: 0,
-                duration: 0.9,
-                ease: 'power3.out',
-                stagger: 0.13,
-                clearProps: 'transform',
+                duration: 0.32,
+                stagger: 0.04,
+                ease: 'power2.out',
                 scrollTrigger: {
                   trigger: group,
-                  start: 'top 82%',
+                  start: 'top 96%',
                   once: true,
+                },
+                onComplete: () => {
+                  cards.forEach((card) => {
+                    card.dataset.revealed = 'true';
+                  });
+                  gsap.set(cards, { clearProps: 'transform,opacity,willChange' });
                 },
               }
             );
           });
 
-          // Scroll-triggered reveals
+          // Fast, subtle scroll-triggered reveals (no clip-path, no negative Y)
           const scrollItems = document.querySelectorAll<HTMLElement>('[data-reveal="scroll"]');
           scrollItems.forEach((el) => {
-            const delay = Number(el.dataset.delay ?? 0);
+            const delay = Math.min(Number(el.dataset.delay ?? 0), 0.06);
             gsap.to(el, {
               opacity: 1,
               y: 0,
-              duration: 0.85,
+              duration: 0.32,
               delay,
-              ease: 'power3.out',
-              clearProps: 'transform',
+              ease: 'power2.out',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 88%',
+                start: 'top 96%',
                 once: true,
+              },
+              onComplete: () => {
+                el.dataset.revealed = 'true';
+                gsap.set(el, { clearProps: 'transform' });
               },
             });
           });
@@ -299,13 +384,7 @@ const whatsappHref = siteConfig.features.whatsAppNumber
         ScrollTrigger.refresh();
       }
 
-      document.addEventListener('astro:before-swap', () => {
-        if (activeCtx) {
-          activeCtx.revert();
-          activeCtx = null;
-        }
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      });
+      document.addEventListener('astro:before-swap', cleanupMotion);
 
       document.addEventListener('astro:page-load', initMotion);
     </script>

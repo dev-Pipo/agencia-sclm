@@ -1,6 +1,6 @@
 # Planejamento Inicial — Agência SCLM
 
-**Status:** Versão 1.1 para alinhamento entre sócios  
+**Status:** Versão 1.2 para alinhamento entre sócios  
 **Base operacional:** São Paulo, SP — com atendimento para todo o Brasil (e projetos internacionais)  
 **Foco inicial:** Pequenas e médias empresas (PMEs)  
 
@@ -88,15 +88,41 @@ Escolhemos ferramentas modernas pensadas para o site **abrir rápido em qualquer
 
 ## 8. Pontos para Alinharmos Juntos
 
-Para decidirmos antes de fechar a versão final do site:
+Para decidirmos juntos antes de fechar a versão final do site:
 
 1. **Comunicação mais simples e comercial:**  
    Evitar termos técnicos demais no site (como siglas de programação ou métricas internas) e falar direto sobre o que importa para o cliente: *abrir rápido no celular, passar confiança e trazer mais contatos*.
-2. **Animações e impacto visual na página inicial:**  
-   Definir o nível de destaque nas animações (cartões entrando em movimento ao rolar, destaque progressivo nas etapas de trabalho e transições suaves ao abrir cada projeto) para o site fugir do comum.
-3. **Avaliar abrir espaço para Software e Ferramentas sob medida:**  
+2. **Título da página e da seção de Projetos:**  
+   Definir se mantemos o título atual da página de Projetos ou se trocamos por algo mais direto e de prova social — como *"Empresas que já ajudamos"* ou *"Empresas parceiras"* — destacando os **2 projetos reais + 1 projeto demonstrativo**.
+3. **Força do gancho "Protótipo inicial grátis":**  
+   Alinhar o quanto queremos destacar essa oferta logo na entrada — mostrando que o empresário pode ver uma ideia inicial do site sem custo e sem compromisso, ajudando a quebrar o medo de preço alto já no primeiro contato.
+4. **Ordem do formulário de contato:**  
+   Decidir o que funciona melhor para quem está pedindo orçamento: manter a escolha do serviço no início do formulário (como está agora) ou mover para o final, logo acima do botão de enviar.
+5. **Referências de animações para a página inicial:**  
+   Escolher **1 ou 2 sites de referência** que a gente curta para definir uma animação mais marcante na página inicial (movimento ao rolar, transições e destaques) e fazer o site fugir do comum sem perder velocidade.
+6. **Avaliar abrir espaço para Software e Ferramentas sob medida:**  
    Além de sites e anúncios como foco principal, decidir se vale deixar uma porta aberta para empresas que precisem de pequenas ferramentas ou sistemas próprios (agendamentos, catálogos com pedido, painéis internos ou automações).
-4. **Alcance geográfico:**  
+7. **Alcance geográfico:**  
    Manter São Paulo como nossa base, mas deixando claro que atendemos empresas de qualquer estado do Brasil (e fora) de forma online.
-5. **Paleta de cores e próximos passos:**  
+8. **Paleta de cores e próximos passos:**  
    Validar se mantemos a paleta atual (fundo claro + azul cobalto + detalhes em terracota) e alinhar a criação das contas de domínio e banco de dados.
+
+---
+
+## 9. Recomendações e Boas Ideias para Avaliar
+
+Algumas ideias práticas que costumam acelerar muito os primeiros resultados de uma agência nova:
+
+1. **Criar o Perfil da Empresa no Google (Google Meu Negócio):**  
+   É gratuito e ajuda muito a aparecer nas buscas locais e no mapa em São Paulo, passando credibilidade imediata quando um cliente pesquisa o nome da agência.
+2. **Prospecção ativa usando o "protótipo pronto":**  
+   Em vez de mandar mensagens frias genéricas, escolher 10 empresas locais que tenham sites antigos (ou não tenham site), montar um rascunho rápido da tela inicial com a marca delas e mostrar pronto. A taxa de resposta costuma ser muito maior.
+3. **Pedir depoimentos curtos dos 2 primeiros clientes reais (Brasil e Argentina):**  
+   Mesmo 2 ou 3 frases simples com o nome do responsável e da empresa já multiplicam a confiança de quem visita o site pela primeira vez.
+4. **Mostrar o "Antes e Depois" nos projetos:**  
+   Comparar visualmente como a empresa aparecia antes no celular versus o novo site deixa o valor do trabalho óbvio sem precisar explicar nada técnico.
+5. **Oferecer um plano mensal simples (receita recorrente):**  
+   Além da venda avulsa do site, oferecer um acompanhamento mensal acessível (pequenas atualizações + gestão contínua de anúncios) cria uma base fixa de faturamento todo mês.
+6. **Ativar o WhatsApp Comercial assim que possível:**  
+   No Brasil, o dono de pequena empresa prefere resolver rápido no WhatsApp. Assim que tiverem o número comercial, ligar o botão direto no site tende a aumentar bastante o número de conversas.
+

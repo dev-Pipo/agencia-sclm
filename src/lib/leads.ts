@@ -1,10 +1,9 @@
 export interface LeadPayload {
   name: string;
-  company: string;
-  email: string;
   phone: string;
+  email?: string;
   service: 'criacao-de-sites' | 'trafego-pago' | 'pack-combinado' | 'outro';
-  message: string;
+  message?: string;
   website?: string; // Honeypot field
 }
 
