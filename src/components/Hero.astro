@@ -21,32 +21,29 @@ import { withBase } from '../lib/url';
       <!-- Left Editorial Column (7 cols) -->
       <div class="lg:col-span-7">
         <div
-          data-reveal="hero"
-          class="inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-4 py-1.5 backdrop-blur-sm"
+          class="hero-rise hero-rise-1 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-4 py-1.5 backdrop-blur-sm"
         >
           <span class="signal-dot"></span>
-          <span class="font-mono text-[11px] font-medium tracking-[0.15em] text-[var(--ink)] uppercase">
+          <span class="font-mono text-[11px] font-medium tracking-[0.13em] text-[var(--ink)] uppercase">
             {siteConfig.regionLabel}
           </span>
         </div>
 
         <h1
-          data-reveal="hero"
-          class="mt-7 font-display text-[clamp(2.8rem,6.3vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+          class="hero-rise hero-rise-2 mt-7 font-display text-[clamp(2.8rem,6.3vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
         >
-          Sites que <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">impressionam</span> e tráfego que traz <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes.</span>
+          Sites que <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">passam confiança</span> e anúncios que trazem <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes.</span>
         </h1>
 
         <p
-          data-reveal="hero"
-          class="mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
+          class="hero-rise hero-rise-3 mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
         >
-          Projetamos páginas autorais, ultrarrápidas e preparadas para o Google — integradas a campanhas de
-          <strong class="font-semibold text-[var(--ink)]">Google Ads</strong> e
-          <strong class="font-semibold text-[var(--ink)]">Meta Ads</strong> pensadas para pequenas e médias empresas em São Paulo.
+          Criamos páginas modernas que abrem rápido no celular e combinamos com campanhas no
+          <strong class="font-semibold text-[var(--ink)]">Google</strong> e no
+          <strong class="font-semibold text-[var(--ink)]">Instagram</strong> para pequenos e médios negócios venderem mais todos os dias.
         </p>
 
-        <div data-reveal="hero" class="mt-9 flex flex-wrap items-center gap-4">
+        <div class="hero-rise hero-rise-4 mt-9 flex flex-wrap items-center gap-4">
           <a
             href="#contato"
             class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-[var(--accent)]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
@@ -71,36 +68,35 @@ import { withBase } from '../lib/url';
             href={withBase('/projetos')}
             class="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-4 text-sm font-semibold text-[var(--ink)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-black/30 hover:bg-white"
           >
-            <span>Ver projetos conceituais</span>
+            <span>Ver exemplos de projetos</span>
             <span class="font-mono text-xs text-[var(--ink-muted)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
           </a>
         </div>
 
         <!-- Micro proof strip -->
         <div
-          data-reveal="hero"
-          class="mt-12 grid max-w-lg grid-cols-3 gap-6 pt-8 hairline-t"
+          class="hero-rise hero-rise-4 mt-12 grid max-w-lg grid-cols-3 gap-6 pt-8 hairline-t"
         >
           <div>
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">0.6s</p>
-            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Carga alvo</p>
+            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">Rápido</p>
+            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Abre no celular</p>
           </div>
           <div>
             <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">100%</p>
             <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Sob medida</p>
           </div>
           <div>
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">SEO</p>
-            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Local SP nativo</p>
+            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">Google</p>
+            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Fácil de achar</p>
           </div>
         </div>
       </div>
 
       <!-- Right Avant-Garde Interactive Bento Showcase (5 cols) -->
-      <div class="relative lg:col-span-5" data-reveal="hero">
+      <div class="hero-rise hero-rise-3 relative lg:col-span-5">
         <div id="hero-bento" class="relative mx-auto max-w-md lg:max-w-none">
           <!-- Main browser showcase card -->
-          <div class="relative overflow-hidden rounded-[28px] border border-black/10 bg-white p-5 shadow-[0_30px_80px_-25px_rgba(17,19,21,0.18)] transition-transform duration-500 will-change-transform">
+          <div class="spotlight-card relative overflow-hidden rounded-[28px] border border-black/10 bg-white p-5 shadow-[0_30px_80px_-25px_rgba(17,19,21,0.18)] transition-transform duration-500 will-change-transform">
             <!-- Browser chrome -->
             <div class="flex items-center justify-between pb-4 hairline-b">
               <div class="flex items-center gap-1.5">
@@ -144,10 +140,10 @@ import { withBase } from '../lib/url';
               <div class="rounded-2xl bg-[var(--canvas)] p-4">
                 <div class="flex items-center justify-between">
                   <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">
-                    Leads qualificados · SP
+                    Pedidos de orçamento
                   </span>
                   <span class="rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
-                    +148%
+                    Em alta
                   </span>
                 </div>
                 <div class="mt-4 flex h-16 items-end gap-2" aria-hidden="true">
@@ -162,41 +158,21 @@ import { withBase } from '../lib/url';
             </div>
           </div>
 
-          <!-- Floating Lighthouse Performance Gauge -->
+          <!-- Floating Speed Badge (business-friendly, non-technical) -->
           <div class="animate-float-slow absolute -left-3 -bottom-8 flex items-center gap-3.5 rounded-2xl border border-black/10 bg-white/95 p-3.5 shadow-[0_20px_50px_-15px_rgba(17,19,21,0.22)] backdrop-blur sm:-left-9 sm:bottom-6">
-            <div class="relative flex h-[76px] w-[76px] items-center justify-center">
-              <svg class="h-full w-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                <circle
-                  cx="40"
-                  cy="40"
-                  r="34"
-                  fill="none"
-                  stroke="#E5E7EB"
-                  stroke-width="6"
-                />
-                <circle
-                  data-gauge-ring
-                  cx="40"
-                  cy="40"
-                  r="34"
-                  fill="none"
-                  stroke="#059669"
-                  stroke-width="6"
-                  stroke-linecap="round"
-                  stroke-dasharray="213.6"
-                  stroke-dashoffset="4.3"
-                />
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-700">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
-              <span class="absolute font-display text-xl font-extrabold text-[var(--ink)]">99</span>
             </div>
             <div class="pr-2">
-              <p class="font-mono text-[10px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">Lighthouse</p>
-              <p class="font-display text-sm font-bold text-[var(--ink)]">Velocidade & SEO</p>
-              <p class="text-[11px] text-emerald-700 font-medium">Padrão Core Web Vitals</p>
+              <p class="font-mono text-[10px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">Velocidade</p>
+              <p class="font-display text-sm font-bold text-[var(--ink)]">Abre na hora</p>
+              <p class="text-[11px] font-medium text-emerald-700">Leve no celular e no Wi-Fi</p>
             </div>
           </div>
 
-          <!-- Floating Campaign ROI Chip -->
+          <!-- Floating Campaign Chip -->
           <div class="animate-float-delayed absolute -right-2 -top-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(17,19,21,0.35)] sm:-right-6">
             <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--signal)]/20 text-[var(--signal)]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -205,8 +181,8 @@ import { withBase } from '../lib/url';
               </svg>
             </span>
             <div>
-              <p class="font-display text-sm font-extrabold leading-none">+3.4× ROI</p>
-              <p class="mt-1 font-mono text-[9px] tracking-[0.12em] text-white/60 uppercase">Google + Meta Ads</p>
+              <p class="font-display text-sm font-extrabold leading-none">Mais clientes</p>
+              <p class="mt-1 font-mono text-[9px] tracking-[0.12em] text-white/60 uppercase">Google + Instagram</p>
             </div>
           </div>
         </div>

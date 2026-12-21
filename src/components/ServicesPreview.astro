@@ -17,19 +17,18 @@ import { withBase } from '../lib/url';
       </div>
       <div class="lg:col-span-5 lg:justify-self-end" data-reveal="scroll" data-delay="0.08">
         <p class="max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
-          Sem pacotes genéricos de "marketing de tudo". Focamos exatamente no que gera presença profissional e demanda comercial para PMEs em São Paulo.
+          Sem pacotes genéricos e cheios de promessas vazias. Focamos exatamente no que faz sua empresa passar confiança e receber mais contatos.
         </p>
       </div>
     </div>
 
-    <!-- Asymmetric Editorial Cards Grid -->
-    <div class="mt-14 grid gap-6 lg:grid-cols-12">
-      {siteConfig.services.map((service, index) => (
+    <!-- Asymmetric Editorial Cards Grid (Drop-in choreography) -->
+    <div data-drop-group class="mt-14 grid gap-6 lg:grid-cols-12">
+      {siteConfig.services.map((service) => (
         <article
-          data-reveal="scroll"
-          data-delay={String(index * 0.08)}
+          data-drop-card
           class:list={[
-            'group relative flex flex-col justify-between rounded-[28px] p-7 transition-all duration-500 sm:p-9',
+            'spotlight-card group relative flex flex-col justify-between rounded-[28px] p-7 transition-all duration-500 sm:p-9',
             service.featured
               ? 'bg-[var(--ink)] text-[var(--canvas)] shadow-[0_24px_60px_-20px_rgba(17,19,21,0.3)] lg:col-span-12 lg:flex-row lg:items-center lg:gap-12'
               : 'border border-black/10 bg-white hover:-translate-y-1.5 hover:border-black/20 hover:shadow-[0_24px_50px_-20px_rgba(17,19,21,0.14)] lg:col-span-6',

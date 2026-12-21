@@ -107,6 +107,14 @@ const whatsappHref = siteConfig.features.whatsAppNumber
     </script>
   </head>
   <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-white">
+    <!-- Top Scroll Progress Indicator -->
+    <div
+      id="sclm-scroll-progress"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-[var(--accent)]"
+      style="transform: scaleX(0);"
+    ></div>
+
     <Navbar />
     <main id="main-content" class="min-h-screen">
       <slot />
@@ -146,7 +154,7 @@ const whatsappHref = siteConfig.features.whatsAppNumber
 
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (prefersReduced) {
-          document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          document.querySelectorAll<HTMLElement>('[data-reveal], [data-drop-card]').forEach((el) => {
             el.style.opacity = '1';
             el.style.transform = 'none';
           });
@@ -155,19 +163,68 @@ const whatsappHref = siteConfig.features.whatsAppNumber
 
         document.documentElement.classList.add('js-ready');
 
+        // Pointer spotlight on tactile cards
+        if (window.matchMedia('(pointer: fine)').matches) {
+          document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+            card.onpointermove = (e) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+              card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+            };
+          });
+        }
+
         activeCtx = gsap.context(() => {
-          // Immediate hero entrance stagger
-          const heroItems = document.querySelectorAll<HTMLElement>('[data-reveal="hero"]');
-          if (heroItems.length > 0) {
-            gsap.to(heroItems, {
-              opacity: 1,
-              y: 0,
-              duration: 0.9,
-              ease: 'power3.out',
-              stagger: 0.08,
-              clearProps: 'transform',
-            });
+          // Top scroll progress bar
+          const progressEl = document.getElementById('sclm-scroll-progress');
+          if (progressEl) {
+            gsap.fromTo(
+              progressEl,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: document.documentElement,
+                  start: 'top top',
+                  end: 'bottom bottom',
+                  scrub: 0.15,
+                },
+              }
+            );
           }
+
+          // Dramatic drop-in from above choreography for Services & Demos cards
+          document.querySelectorAll<HTMLElement>('[data-drop-group]').forEach((group) => {
+            const cards = group.querySelectorAll<HTMLElement>('[data-drop-card]');
+            if (cards.length === 0) return;
+
+            gsap.fromTo(
+              cards,
+              {
+                opacity: 0,
+                y: -64,
+                scale: 0.95,
+                rotateX: 8,
+                transformOrigin: 'top center',
+              },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                rotateX: 0,
+                duration: 0.9,
+                ease: 'power3.out',
+                stagger: 0.13,
+                clearProps: 'transform',
+                scrollTrigger: {
+                  trigger: group,
+                  start: 'top 82%',
+                  once: true,
+                },
+              }
+            );
+          });
 
           // Scroll-triggered reveals
           const scrollItems = document.querySelectorAll<HTMLElement>('[data-reveal="scroll"]');
@@ -188,9 +245,10 @@ const whatsappHref = siteConfig.features.whatsAppNumber
             });
           });
 
-          // Process timeline progress bar
+          // Process timeline progress bar + progressive step illumination
           const timelineBar = document.querySelector<HTMLElement>('[data-process-bar]');
           const timelineWrap = document.querySelector<HTMLElement>('[data-process-section]');
+          const processSteps = document.querySelectorAll<HTMLElement>('[data-process-step]');
           if (timelineBar && timelineWrap) {
             gsap.fromTo(
               timelineBar,
@@ -202,24 +260,15 @@ const whatsappHref = siteConfig.features.whatsAppNumber
                   trigger: timelineWrap,
                   start: 'top 72%',
                   end: 'bottom 68%',
-                  scrub: 0.4,
+                  scrub: 0.35,
+                  onUpdate: (self) => {
+                    if (processSteps.length === 0) return;
+                    const activeCount = Math.ceil(self.progress * processSteps.length);
+                    processSteps.forEach((step, idx) => {
+                      step.dataset.stepActive = idx < activeCount ? 'true' : 'false';
+                    });
+                  },
                 },
-              }
-            );
-          }
-
-          // Animated Lighthouse ring inside Hero bento
-          const gaugeCircle = document.querySelector<SVGCircleElement>('[data-gauge-ring]');
-          if (gaugeCircle) {
-            const circumference = 2 * Math.PI * 34;
-            gsap.fromTo(
-              gaugeCircle,
-              { strokeDashoffset: circumference },
-              {
-                strokeDashoffset: circumference * 0.02,
-                duration: 1.5,
-                delay: 0.35,
-                ease: 'power3.out',
               }
             );
           }

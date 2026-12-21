@@ -202,6 +202,63 @@ body {
   transform-origin: left center;
 }
 
+/* Crisp CSS-only Hero entrance (never hides LCP behind JS download) */
+@keyframes sclm-hero-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  animation: sclm-hero-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-1 { animation-delay: 0.04s; }
+.hero-rise-2 { animation-delay: 0.12s; }
+.hero-rise-3 { animation-delay: 0.20s; }
+.hero-rise-4 { animation-delay: 0.28s; }
+
+/* Spotlight card hover effect */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(27, 59, 255, 0.11),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Process step active state synchronized with scroll */
+[data-process-step][data-step-active="true"] {
+  border-color: rgba(27, 59, 255, 0.45);
+  box-shadow: 0 20px 45px -22px rgba(27, 59, 255, 0.22);
+  transform: translate3d(0, -4px, 0);
+}
+
+/* Perspective wrapper for drop-in cards */
+[data-drop-group] {
+  perspective: 1100px;
+}
+
 /* Reduced motion safeguards */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -211,20 +268,27 @@ body {
   .marquee-track,
   .animate-float-slow,
   .animate-float-delayed,
-  .signal-dot::before {
+  .signal-dot::before,
+  .hero-rise {
     animation: none;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  [data-drop-card] {
     opacity: 1 !important;
     transform: none !important;
   }
 }
 
-/* Reveal initial state handled cleanly via JS class to avoid hiding content if JS fails */
-.js-ready [data-reveal] {
+/* Only hide below-the-fold scroll elements before JS animates them (Hero stays visible for instant LCP) */
+.js-ready [data-reveal="scroll"] {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
+}
+
+.js-ready [data-drop-card] {
+  opacity: 0;
+  transform: translate3d(0, -56px, 0) scale(0.96);
 }
 
 /* Details/Summary FAQ smooth rotation */
