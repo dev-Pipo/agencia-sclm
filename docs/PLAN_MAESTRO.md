@@ -137,9 +137,18 @@ Para posicionar orgánicamente frente a PyMEs en São Paulo desde el lanzamiento
 
 ---
 
-## 9. Checklist Rápido para Revisar con tu Socio
+## 9. Puntos para Revisar y Definir con el Socio
 
-Antes de pasar a la implementación de la Fase 1, conviene confirmar estos 3 puntos:
-1. **Rubros para las 2-3 demos conceptuales:** ¿Les gustan *Clínica/Salud*, *Gastronomía/Restaurante* y *Servicios Profesionales (Abogado/Contador)*, o prefieren otros rubros específicos del centro de SP?
-2. **Color de acento principal:** Sobre fondo claro limpio, ¿prefieren un acento **azul profundo / eléctrico**, **verde esmeralda** o **naranja/terracota moderno**?
-3. **Cuentas de infraestructura:** Si ya tienen cuenta en **Supabase** y **Vercel/Cloudflare** (o prefieren que primero dejemos el formulario listo con guardado simulado y conectemos Supabase apenas creen la cuenta).
+Antes de avanzar con la versión definitiva en la rama de desarrollo (`dev`), conviene alinear estos puntos clave:
+
+1. **Lenguaje más comercial y menos técnico:**  
+   Ajustar los textos de la web para hablar en el idioma de los dueños de PyMEs (más clientes, confianza profesional, aparecer en Google, apertura rápida en celular) en lugar de usar tecnicismos como "SEO técnico" o métricas internas.
+2. **Animaciones y experiencia visual más impactante:**  
+   Definir qué nivel de dinamismo queremos: sumar animaciones más modernas y memorables al navegar y hacer scroll (por ejemplo, transiciones fluidas donde una tarjeta de proyecto se expande suavemente al abrirla), manteniendo la página liviana y rápida.
+3. **Evaluar sumar Software / Herramientas a medida:**  
+   Además de Sitios Web y Tráfico Pago como foco principal, discutir si abrimos una puerta clara para negocios que necesiten pequeñas herramientas o sistemas a medida (reservas/turnos, catálogos con pedidos, automatizaciones o paneles simples).
+4. **Portfolio inicial (2 proyectos reales + 1 demo):**  
+   Aprovechar los 2 sitios reales que vamos a desarrollar (uno en Argentina y otro en Brasil) junto con 1 demo conceptual, presentándolos con diseños bien diferenciados entre sí para mostrar versatilidad.
+5. **Paleta de colores y cuentas de infraestructura:**  
+   Validar si mantenemos la paleta actual (claro editorial + azul cobalto + detalles en terracota) o ajustamos acentos, y definir cuándo crear las cuentas de **Supabase** (base de datos de leads) y hosting definitivo.
+

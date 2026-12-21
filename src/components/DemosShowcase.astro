@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../config/site';
+import { withBase } from '../lib/url';
 ---
 
 <section class="relative overflow-hidden bg-[var(--ink)] py-24 text-[var(--canvas)] sm:py-28 lg:py-32">
@@ -18,7 +19,7 @@ import { siteConfig } from '../config/site';
       </div>
 
       <a
-        href="/projetos"
+        href={withBase('/projetos')}
         class="group inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/10"
       >
         <span>Explorar todos os projetos</span>
@@ -33,7 +34,7 @@ import { siteConfig } from '../config/site';
     <div class="mt-14 grid gap-7 lg:grid-cols-3">
       {siteConfig.demos.map((demo, index) => (
         <a
-          href={`/projetos#${demo.id}`}
+          href={withBase(`/projetos#${demo.id}`)}
           data-reveal="scroll"
           data-delay={String(index * 0.08)}
           class="group flex flex-col overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.04] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.07]"

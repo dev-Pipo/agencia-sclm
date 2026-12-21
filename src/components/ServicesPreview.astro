@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../config/site';
+import { withBase } from '../lib/url';
 ---
 
 <section class="relative py-24 sm:py-28 lg:py-32 hairline-b">
@@ -118,7 +119,7 @@ import { siteConfig } from '../config/site';
             </div>
 
             <a
-              href={service.href}
+              href={withBase(service.href)}
               class:list={[
                 'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300',
                 service.featured
