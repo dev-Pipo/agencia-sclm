@@ -34,14 +34,17 @@ import { withBase } from '../lib/url';
     <div class="mt-14 grid gap-7 lg:grid-cols-3">
       {siteConfig.demos.map((demo, index) => (
         <a
-          href={withBase(`/projetos#${demo.id}`)}
+          href={withBase(`/projetos/${demo.id}`)}
           data-reveal="scroll"
           data-delay={String(index * 0.08)}
           class="group flex flex-col overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.04] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.07]"
         >
           <!-- Bespoke HTML/CSS Browser Frame -->
           <div class="relative overflow-hidden p-4 pb-0">
-            <div class="overflow-hidden rounded-t-2xl border border-b-0 border-white/15 bg-[#F6F4EF] text-[var(--ink)] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] group-hover:-translate-y-1">
+            <div
+              transition:name={`demo-frame-${demo.id}`}
+              class="overflow-hidden rounded-t-2xl border border-b-0 border-white/15 bg-[#F6F4EF] text-[var(--ink)] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] group-hover:-translate-y-1"
+            >
               <!-- Top Chrome -->
               <div class="flex items-center justify-between border-b border-black/10 bg-white px-3 py-2">
                 <div class="flex gap-1">
@@ -112,7 +115,10 @@ import { withBase } from '../lib/url';
                   Demo
                 </span>
               </div>
-              <h3 class="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white">
+              <h3
+                transition:name={`demo-title-${demo.id}`}
+                class="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white"
+              >
                 {demo.title}
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-white/60">
