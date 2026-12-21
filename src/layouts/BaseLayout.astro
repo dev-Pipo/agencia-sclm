@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.name} — Sites Profissionais & Anúncios para Fazer seu Negócio Crescer`,
+  title = `${siteConfig.name} | Sites Profissionais e Anúncios para seu Negócio Crescer`,
   description = siteConfig.description,
   image = '/og-default.png',
 } = Astro.props;
@@ -27,10 +27,8 @@ const schemaOrg = {
   url: siteConfig.siteUrl,
   email: siteConfig.email,
   areaServed: {
-    '@type': 'City',
-    name: 'São Paulo',
-    addressRegion: 'SP',
-    addressCountry: 'BR',
+    '@type': 'Country',
+    name: 'Brasil',
   },
   address: {
     '@type': 'PostalAddress',
@@ -44,7 +42,6 @@ const schemaOrg = {
     'Gestão de Tráfego Pago',
     'Google Ads',
     'Meta Ads',
-    'SEO Local',
   ],
 };
 
@@ -80,19 +77,11 @@ const whatsappHref = siteConfig.features.whatsAppNumber
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Favicon (minimal inline SVG) -->
+    <!-- Favicon (Oliva Icon) -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='%23F6F4EF' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='24' cy='9' r='3' fill='%23D95D39'/%3E%3C/svg%3E"
-    />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23242E20'/%3E%3Ctext x='14' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' font-weight='400' fill='%23C4D398' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='24' cy='22' r='3' fill='%23FF9868'/%3E%3C/svg%3E"
     />
 
     <!-- Structured Data -->
@@ -106,7 +95,7 @@ const whatsappHref = siteConfig.features.whatsAppNumber
       }
     </script>
   </head>
-  <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-white">
+  <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--canvas)]">
     <!-- Top Scroll Progress Indicator -->
     <div
       id="sclm-scroll-progress"
@@ -276,7 +265,7 @@ const whatsappHref = siteConfig.features.whatsAppNumber
             );
           }
 
-          // Fast, silky upward fade-in for Services & Demos cards (no CSS transition conflict)
+          // Balanced, silky 60fps staggered reveal for Services & Demos cards
           document.querySelectorAll<HTMLElement>('[data-card-group]').forEach((group) => {
             const cards = group.querySelectorAll<HTMLElement>('[data-card-reveal]');
             if (cards.length === 0) return;
@@ -285,17 +274,19 @@ const whatsappHref = siteConfig.features.whatsAppNumber
               cards,
               {
                 opacity: 0,
-                y: 14,
+                y: 36,
+                scale: 0.98,
               },
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.32,
-                stagger: 0.04,
-                ease: 'power2.out',
+                scale: 1,
+                duration: 0.65,
+                stagger: 0.11,
+                ease: 'power3.out',
                 scrollTrigger: {
                   trigger: group,
-                  start: 'top 96%',
+                  start: 'top 80%',
                   once: true,
                 },
                 onComplete: () => {
@@ -308,19 +299,19 @@ const whatsappHref = siteConfig.features.whatsAppNumber
             );
           });
 
-          // Fast, subtle scroll-triggered reveals (no clip-path, no negative Y)
+          // Smooth scroll-triggered reveals for section headers
           const scrollItems = document.querySelectorAll<HTMLElement>('[data-reveal="scroll"]');
           scrollItems.forEach((el) => {
-            const delay = Math.min(Number(el.dataset.delay ?? 0), 0.06);
+            const delay = Math.min(Number(el.dataset.delay ?? 0), 0.1);
             gsap.to(el, {
               opacity: 1,
               y: 0,
-              duration: 0.32,
+              duration: 0.55,
               delay,
-              ease: 'power2.out',
+              ease: 'power3.out',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 96%',
+                start: 'top 86%',
                 once: true,
               },
               onComplete: () => {

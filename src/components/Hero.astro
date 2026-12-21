@@ -6,13 +6,13 @@ import { withBase } from '../lib/url';
 <section class="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 arch-grid hairline-b">
   <!-- Subtle living ambient spotlights -->
   <div
-    class="hero-living-spotlight pointer-events-none absolute -top-24 right-[-10%] h-[540px] w-[540px] rounded-full opacity-[0.14] blur-3xl"
-    style="background: radial-gradient(circle, #1B3BFF 0%, transparent 70%);"
+    class="hero-living-spotlight pointer-events-none absolute -top-24 right-[-10%] h-[540px] w-[540px] rounded-full opacity-[0.13] blur-3xl"
+    style="background: radial-gradient(circle, #55682D 0%, transparent 70%);"
     aria-hidden="true"
   ></div>
   <div
     class="hero-living-spotlight-warm pointer-events-none absolute bottom-0 left-[-8%] h-[380px] w-[380px] rounded-full opacity-[0.11] blur-3xl"
-    style="background: radial-gradient(circle, #D95D39 0%, transparent 70%);"
+    style="background: radial-gradient(circle, #FF9868 0%, transparent 70%);"
     aria-hidden="true"
   ></div>
 
@@ -21,18 +21,18 @@ import { withBase } from '../lib/url';
       <!-- Left Editorial Column (7 cols) -->
       <div class="lg:col-span-7">
         <div
-          class="hero-rise hero-rise-1 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-4 py-1.5 backdrop-blur-sm"
+          class="hero-rise hero-rise-1 inline-flex items-center gap-2.5 rounded-full border border-[var(--ink)]/12 bg-white/80 px-4 py-1.5 backdrop-blur-sm"
         >
           <span class="signal-dot"></span>
-          <span class="font-mono text-[11px] font-medium tracking-[0.13em] text-[var(--ink)] uppercase">
+          <span class="font-sans text-[11px] font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
             {siteConfig.regionLabel}
           </span>
         </div>
 
         <h1
-          class="mt-7 font-display text-[clamp(2.7rem,6vw,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+          class="mt-7 font-brand-heading text-[clamp(2.85rem,6vw,5rem)] leading-[1.04] tracking-[-0.02em] text-[var(--ink)]"
         >
-          Ajudamos o seu negócio a <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">crescer</span> e conquistar mais <span class="font-editorial font-normal text-[1.1em] text-[var(--ink)]">clientes no digital.</span>
+          Ajudamos o seu negócio a <span class="text-[var(--accent)]">crescer</span> e conquistar mais clientes no digital<span class="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[var(--ink)] align-baseline" aria-hidden="true"></span>
         </h1>
 
         <p
@@ -46,7 +46,7 @@ import { withBase } from '../lib/url';
         <div class="hero-rise hero-rise-4 mt-9 flex flex-wrap items-center gap-4">
           <a
             href="#contato"
-            class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-[var(--accent)]/20 transition-colors duration-300 hover:bg-[var(--accent-hover)]"
+            class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-bold text-[var(--canvas)] shadow-xl shadow-[var(--accent)]/20 transition-colors duration-300 hover:bg-[var(--accent-hover)]"
           >
             <span>Solicitar protótipo grátis</span>
             <svg
@@ -66,17 +66,17 @@ import { withBase } from '../lib/url';
 
           <a
             href={withBase('/projetos')}
-            class="magnetic-btn group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-4 text-sm font-semibold text-[var(--ink)] backdrop-blur-sm transition-colors duration-300 hover:border-black/30 hover:bg-white"
+            class="magnetic-btn group inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/18 bg-white/75 px-6 py-4 text-sm font-bold text-[var(--ink)] backdrop-blur-sm transition-colors duration-300 hover:border-[var(--ink)]/35 hover:bg-white"
           >
             <span>Ver exemplos de projetos</span>
-            <span class="font-mono text-xs text-[var(--ink-muted)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
+            <span class="font-sans text-xs font-bold text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
           </a>
         </div>
 
         <!-- Free prototype reassurance -->
         <p class="hero-rise hero-rise-4 mt-4 inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] sm:text-[13px]">
           <span
-            class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700"
+            class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]"
             aria-hidden="true"
           >
             <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -93,16 +93,16 @@ import { withBase } from '../lib/url';
           class="hero-rise hero-rise-4 mt-12 grid max-w-lg grid-cols-3 gap-6 pt-8 hairline-t"
         >
           <div>
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">Rápido</p>
-            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Abre no celular</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">Rápido</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Abre no celular</p>
           </div>
           <div>
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">100%</p>
-            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Sob medida</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">100%</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Sob medida</p>
           </div>
           <div>
-            <p class="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)]">Google</p>
-            <p class="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">Fácil de achar</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">Google</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Fácil de achar</p>
           </div>
         </div>
       </div>
@@ -137,14 +137,14 @@ import { withBase } from '../lib/url';
               </div>
 
               <div class="rounded-2xl bg-[var(--ink)] p-5 text-[var(--canvas)]">
-                <span class="inline-block rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#A9B8FF] uppercase">
+                <span class="inline-block rounded-full bg-white/10 px-2.5 py-0.5 font-sans text-[9px] font-bold tracking-[0.16em] text-[var(--olive-light)] uppercase">
                   Nova Landing Page
                 </span>
-                <p class="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.02em]">
-                  Mais confiança em <span class="font-editorial font-normal text-[#A9B8FF]">cada clique.</span>
+                <p class="mt-3 font-brand-heading text-2xl leading-[1.12]">
+                  Mais confiança em <span class="text-[var(--olive-light)]">cada clique</span><span class="ml-1 inline-block h-2 w-2 rounded-full bg-[var(--signal)] align-baseline" aria-hidden="true"></span>
                 </p>
                 <div class="mt-4 flex items-center gap-2">
-                  <span class="inline-flex h-7 items-center rounded-full bg-[var(--accent)] px-3.5 text-[10px] font-semibold text-white">
+                  <span class="inline-flex h-7 items-center rounded-full bg-[var(--olive-light)] px-3.5 text-[10px] font-bold text-[var(--ink)]">
                     Pedir orçamento →
                   </span>
                   <span class="h-1.5 w-14 rounded-full bg-white/20"></span>
@@ -154,17 +154,17 @@ import { withBase } from '../lib/url';
               <!-- Mini conversion bar chart -->
               <div class="rounded-2xl bg-[var(--canvas)] p-4">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                  <span class="font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">
                     Pedidos de orçamento
                   </span>
-                  <span class="rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
+                  <span class="rounded-full bg-[var(--accent)]/12 px-2 py-0.5 font-sans text-[10px] font-bold text-[var(--accent)]">
                     Em alta
                   </span>
                 </div>
                 <div class="mt-4 flex h-16 items-end gap-2" data-hero-chart aria-hidden="true">
-                  <div data-hero-bar class="h-[34%] flex-1 origin-bottom rounded-t-md bg-black/10"></div>
-                  <div data-hero-bar class="h-[48%] flex-1 origin-bottom rounded-t-md bg-black/10"></div>
-                  <div data-hero-bar class="h-[42%] flex-1 origin-bottom rounded-t-md bg-black/15"></div>
+                  <div data-hero-bar class="h-[34%] flex-1 origin-bottom rounded-t-md bg-[var(--ink)]/12"></div>
+                  <div data-hero-bar class="h-[48%] flex-1 origin-bottom rounded-t-md bg-[var(--ink)]/15"></div>
+                  <div data-hero-bar class="h-[42%] flex-1 origin-bottom rounded-t-md bg-[var(--ink)]/20"></div>
                   <div data-hero-bar class="h-[66%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]/45"></div>
                   <div data-hero-bar class="h-[78%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]/70"></div>
                   <div data-hero-bar class="h-[100%] flex-1 origin-bottom rounded-t-md bg-[var(--accent)]"></div>
@@ -174,21 +174,21 @@ import { withBase } from '../lib/url';
           </div>
 
           <!-- Floating Speed Badge (business-friendly, non-technical) -->
-          <div class="animate-float-slow absolute -left-3 -bottom-8 flex items-center gap-3.5 rounded-2xl border border-black/10 bg-white/95 p-3.5 shadow-[0_20px_50px_-15px_rgba(17,19,21,0.22)] backdrop-blur sm:-left-9 sm:bottom-6">
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-700">
+          <div class="animate-float-slow absolute -left-3 -bottom-8 flex items-center gap-3.5 rounded-2xl border border-[var(--ink)]/12 bg-white/95 p-3.5 shadow-[0_20px_50px_-15px_rgba(36,46,32,0.22)] backdrop-blur sm:-left-9 sm:bottom-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent)]/12 text-[var(--accent)]">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
             </div>
             <div class="pr-2">
-              <p class="font-mono text-[10px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">Velocidade</p>
-              <p class="font-display text-sm font-bold text-[var(--ink)]">Abre na hora</p>
-              <p class="text-[11px] font-medium text-emerald-700">Leve no celular e no Wi-Fi</p>
+              <p class="font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Velocidade</p>
+              <p class="font-brand-heading text-base text-[var(--ink)]">Abre na hora</p>
+              <p class="text-[11px] font-bold text-[var(--accent)]">Leve no celular e no Wi-Fi</p>
             </div>
           </div>
 
           <!-- Floating Campaign Chip -->
-          <div class="animate-float-delayed absolute -right-2 -top-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(17,19,21,0.35)] sm:-right-6">
+          <div class="animate-float-delayed absolute -right-2 -top-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(36,46,32,0.35)] sm:-right-6">
             <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--signal)]/20 text-[var(--signal)]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -196,8 +196,8 @@ import { withBase } from '../lib/url';
               </svg>
             </span>
             <div>
-              <p class="font-display text-sm font-extrabold leading-none">Mais clientes</p>
-              <p class="mt-1 font-mono text-[9px] tracking-[0.12em] text-white/60 uppercase">Google + Instagram</p>
+              <p class="font-brand-heading text-base leading-none text-[var(--olive-light)]">Mais clientes</p>
+              <p class="mt-1 font-sans text-[9px] font-bold tracking-[0.14em] text-white/65 uppercase">Google + Instagram</p>
             </div>
           </div>
         </div>

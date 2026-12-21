@@ -8,11 +8,11 @@ import { withBase } from '../lib/url';
     <!-- Section Header -->
     <div class="grid items-end gap-8 lg:grid-cols-12">
       <div class="lg:col-span-7" data-reveal="scroll">
-        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
           01 / COMO AJUDAMOS SEU NEGÓCIO
         </p>
-        <h2 class="mt-4 font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[var(--ink)]">
-          Soluções diretas para você <span class="font-editorial font-normal text-[1.12em]">vender mais</span> todos os dias.
+        <h2 class="mt-4 font-brand-heading text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
+          Soluções diretas para você <span class="text-[var(--accent)]">vender mais</span> todos os dias.
         </h2>
       </div>
       <div class="lg:col-span-5 lg:justify-self-end" data-reveal="scroll" data-delay="0.06">
@@ -30,8 +30,8 @@ import { withBase } from '../lib/url';
           class:list={[
             'spotlight-card group relative flex flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:p-9',
             service.featured
-              ? 'bg-[var(--ink)] text-[var(--canvas)] shadow-[0_24px_60px_-20px_rgba(17,19,21,0.3)] lg:col-span-12 lg:flex-row lg:items-center lg:gap-12'
-              : 'border border-black/10 bg-white hover:-translate-y-1.5 hover:border-black/20 hover:shadow-[0_24px_50px_-20px_rgba(17,19,21,0.14)] lg:col-span-6',
+              ? 'bg-[var(--ink)] text-[var(--canvas)] shadow-[0_24px_60px_-20px_rgba(36,46,32,0.3)] lg:col-span-12 lg:flex-row lg:items-center lg:gap-12'
+              : 'border border-[var(--ink)]/12 bg-white hover:-translate-y-1.5 hover:border-[var(--ink)]/25 hover:shadow-[0_24px_50px_-20px_rgba(36,46,32,0.14)] lg:col-span-6',
           ]}
         >
           <div class:list={[service.featured ? 'lg:max-w-2xl' : '']}>
@@ -40,7 +40,7 @@ import { withBase } from '../lib/url';
                 <span
                   class:list={[
                     'font-mono text-xs font-medium tracking-[0.12em]',
-                    service.featured ? 'text-[#9EB0FF]' : 'text-[var(--accent)]',
+                    service.featured ? 'text-[var(--olive-light)]' : 'text-[var(--accent)]',
                   ]}
                 >
                   {service.number} /
@@ -55,13 +55,13 @@ import { withBase } from '../lib/url';
                 </span>
               </div>
               {service.featured && (
-                <span class="rounded-full bg-[var(--signal)]/20 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-[#FF9B7D] uppercase">
+                <span class="rounded-full bg-[var(--signal)]/20 px-3 py-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--signal)] uppercase">
                   Mais procurado
                 </span>
               )}
             </div>
 
-            <h3 class="mt-6 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-3xl">
+            <h3 class="mt-6 font-brand-heading text-2xl leading-[1.15] sm:text-3xl">
               {service.title}
             </h3>
 
@@ -101,8 +101,8 @@ import { withBase } from '../lib/url';
             <div class:list={[service.featured ? 'lg:text-right' : '']}>
               <p
                 class:list={[
-                  'font-display text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl',
-                  service.featured ? 'text-[#9EB0FF]' : 'text-[var(--ink)]',
+                  'font-brand-heading text-3xl sm:text-4xl',
+                  service.featured ? 'text-[var(--olive-light)]' : 'text-[var(--ink)]',
                 ]}
               >
                 {service.metric}
@@ -122,7 +122,7 @@ import { withBase } from '../lib/url';
               class:list={[
                 'magnetic-btn inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-300',
                 service.featured
-                  ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
+                  ? 'bg-[var(--olive-light)] text-[var(--ink)] hover:bg-[var(--signal)]'
                   : 'bg-[var(--canvas)] text-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--canvas)]',
               ]}
             >

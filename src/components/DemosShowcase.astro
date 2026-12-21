@@ -10,11 +10,11 @@ import { withBase } from '../lib/url';
     <!-- Header -->
     <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal="scroll">
       <div>
-        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[#9EB0FF] uppercase">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--olive-light)] uppercase">
           02 / PROJETOS EM DESTAQUE
         </p>
-        <h2 class="mt-4 max-w-2xl font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
-          Veja como transformamos marcas em <span class="font-editorial font-normal text-[1.12em] text-[#9EB0FF]">negócios que vendem.</span>
+        <h2 class="mt-4 max-w-2xl font-brand-heading text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.08] tracking-[-0.015em]">
+          Veja como transformamos marcas em <span class="text-[var(--olive-light)]">negócios que vendem</span><span class="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[var(--signal)] align-baseline" aria-hidden="true"></span>
         </h2>
       </div>
 
@@ -42,7 +42,7 @@ import { withBase } from '../lib/url';
           <div class="relative overflow-hidden p-4 pb-0">
             <div
               transition:name={`demo-frame-${demo.id}`}
-              class="overflow-hidden rounded-t-2xl border border-b-0 border-white/15 bg-[#F6F4EF] text-[var(--ink)] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] group-hover:-translate-y-1"
+              class="overflow-hidden rounded-t-2xl border border-b-0 border-white/15 bg-[#F8F4E6] text-[var(--ink)] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] group-hover:-translate-y-1"
             >
               <!-- Top Chrome -->
               <div class="flex items-center justify-between border-b border-black/10 bg-white px-3 py-2">
@@ -116,7 +116,7 @@ import { withBase } from '../lib/url';
               </div>
               <h3
                 transition:name={`demo-title-${demo.id}`}
-                class="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white"
+                class="mt-3 font-brand-heading text-2xl text-[var(--canvas)]"
               >
                 {demo.title}
               </h3>
@@ -127,10 +127,10 @@ import { withBase } from '../lib/url';
 
             <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
               <div>
-                <p class="font-display text-lg font-extrabold text-[#9EB0FF]">{demo.metric}</p>
-                <p class="text-[11px] text-white/50">{demo.metricLabel}</p>
+                <p class="font-brand-heading text-xl text-[var(--olive-light)]">{demo.metric}</p>
+                <p class="text-[11px] text-white/55">{demo.metricLabel}</p>
               </div>
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)]">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[var(--canvas)] transition-all duration-300 group-hover:border-[var(--signal)] group-hover:bg-[var(--signal)] group-hover:text-[var(--ink)]">
                 <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
                   <path d="M7 7h10v10" />

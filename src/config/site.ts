@@ -52,8 +52,8 @@ export const siteConfig = {
   shortName: 'SCLM',
   legalName: 'Agência SCLM Digital',
   locale: 'pt-BR',
-  city: 'São Paulo, SP · Atendimento em todo o Brasil',
-  regionLabel: 'BASE EM SÃO PAULO · ATENDIMENTO PARA TODO O BRASIL',
+  city: 'São Paulo, SP · Atendimento em todo o Brasil e exterior',
+  regionLabel: 'ATENDIMENTO PARA TODO O BRASIL E EXTERIOR',
   siteUrl: 'https://agenciasclm.com.br',
   email: 'contato@agenciasclm.com.br',
   description:
@@ -92,7 +92,7 @@ export const siteConfig = {
       shortTitle: 'Anúncios Pagos',
       tagline: 'Clientes todos os dias',
       description:
-        'Campanhas diretas no Google, Instagram e Facebook para colocar o seu negócio na frente de quem já está procurando o que você oferece — na sua região ou em todo o país.',
+        'Campanhas diretas no Google, Instagram e Facebook para colocar o seu negócio na frente de quem já está procurando o que você oferece, na sua região, em todo o Brasil ou no exterior.',
       tags: ['Google Ads', 'Instagram & Facebook', 'Foco em Contatos'],
       metric: '+Leads',
       metricLabel: 'Foco real em pedidos de orçamento',
@@ -178,8 +178,8 @@ export const siteConfig = {
         'Estrutura institucional moderna para escritórios e prestadores de serviço, fugindo do visual engessado e unindo confiança com captação no Google.',
       metric: 'Confiança',
       metricLabel: 'Visual moderno que valoriza a marca',
-      accent: '#1B3BFF',
-      accentSoft: '#EAEFFF',
+      accent: '#55682D',
+      accentSoft: '#ECF0DF',
       domain: 'paulistacontabil.demo.br',
       mockHeadline: 'Contabilidade estratégica para empresas em expansão.',
       mockSub: 'Atendimento consultivo para empresas de serviços em todo o Brasil.',
@@ -196,21 +196,21 @@ export const siteConfig = {
     {
       number: '01',
       title: 'Diagnóstico',
-      duration: 'Dia 1–2',
+      duration: 'Dias 1 e 2',
       description:
-        'Entendemos o seu negócio, o seu público e o que está travando suas vendas hoje — conversa direta, sem termos complicados.',
+        'Entendemos o seu negócio, o seu público e o que está travando suas vendas hoje. Conversa direta, sem termos complicados.',
     },
     {
       number: '02',
       title: 'Protótipo Visual',
-      duration: 'Dia 3–6',
+      duration: 'Dias 3 a 6',
       description:
         'Criamos um rascunho navegável sob medida para você ver como vai ficar, aprovar o visual e ajustar detalhes antes do lançamento.',
     },
     {
       number: '03',
       title: 'Lançamento & Anúncios',
-      duration: 'Dia 7–14',
+      duration: 'Dias 7 a 14',
       description:
         'Colocamos seu site no ar rápido e pronto para o Google e, no pacote completo, ativamos os anúncios para começar a gerar contatos.',
     },
@@ -229,6 +229,6 @@ export const siteConfig = {
     'RÁPIDO NO CELULAR',
     'DESIGN SOB MEDIDA',
     'MAIS CLIENTES',
-    'ATENDIMENTO EM TODO O BRASIL',
+    'ATENDIMENTO NO BRASIL E EXTERIOR',
   ],
 } as const;

@@ -15,13 +15,13 @@ const year = new Date().getFullYear();
           <span class="signal-dot"></span>
           <span>{siteConfig.regionLabel}</span>
         </div>
-        <h2 class="mt-6 max-w-md font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
-          Vamos tirar o seu site do comum e <span class="font-editorial text-[1.12em] text-[#9EB0FF]">atrair clientes</span> de verdade.
+        <h2 class="mt-6 max-w-md font-brand-heading text-3xl leading-[1.12] tracking-[-0.015em] text-[var(--canvas)] sm:text-4xl">
+          Vamos tirar o seu site do comum e <span class="text-[var(--olive-light)]">atrair clientes</span> de verdade.
         </h2>
         <div class="mt-7">
           <a
             href={withBase('/contato')}
-            class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[var(--accent-hover)]"
+            class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--olive-light)] px-6 py-3.5 text-sm font-bold text-[var(--ink)] transition-all duration-300 hover:bg-[var(--signal)]"
           >
             <span>Pedir protótipo inicial grátis</span>
             <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -68,26 +68,37 @@ const year = new Date().getFullYear();
               </a>
             </li>
             <li class="text-white/55">{siteConfig.city}</li>
-            <li class="font-mono text-[11px] text-white/40 uppercase">
-              Atendimento remoto & presencial SP
+            <li class="font-sans text-[11px] font-bold tracking-[0.08em] text-white/50 uppercase">
+              Atendimento online para Brasil e exterior
             </li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- Oversized editorial wordmark -->
+    <!-- Oversized brand wordmark -->
     <div class="select-none py-10 sm:py-12">
-      <p class="font-display text-[clamp(3.2rem,12.5vw,10.5rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-white/[0.92]">
-        AGÊNCIA <span class="font-editorial font-normal text-[#9EB0FF]">SCLM</span><span class="text-[var(--signal)]">.</span>
+      <p class="flex flex-col items-start leading-none">
+        <span class="font-sans text-xs font-bold tracking-[0.46em] text-[var(--canvas)] uppercase sm:text-sm">
+          AGÊNCIA
+        </span>
+        <span class="mt-1 inline-flex items-baseline">
+          <span class="font-serif italic font-normal text-[clamp(3.8rem,14vw,11.5rem)] leading-[0.84] tracking-[-0.055em] text-[var(--olive-light)]">
+            SCLM
+          </span>
+          <span
+            class="ml-2 inline-block h-[clamp(0.8rem,2.6vw,2.2rem)] w-[clamp(0.8rem,2.6vw,2.2rem)] rounded-full bg-[var(--signal)] sm:ml-3"
+            aria-hidden="true"
+          ></span>
+        </span>
       </p>
     </div>
 
     <!-- Bottom bar -->
-    <div class="flex flex-col items-start justify-between gap-4 pt-6 text-xs text-white/50 hairline-dark-t sm:flex-row sm:items-center">
-      <p>© {year} {siteConfig.name}. Protótipo conceitual v1.0 · Todos os direitos reservados.</p>
-      <p class="font-mono text-[11px] tracking-[0.12em] uppercase">
-        Feito com Astro · Tailwind · GSAP
+    <div class="flex flex-col items-start justify-between gap-4 pt-6 text-xs text-white/55 hairline-dark-t sm:flex-row sm:items-center">
+      <p>© {year} {siteConfig.name}. Todos os direitos reservados.</p>
+      <p class="font-sans text-[11px] font-bold tracking-[0.12em] uppercase">
+        São Paulo · Atendimento para todo o Brasil e exterior
       </p>
     </div>
   </div>

@@ -43,14 +43,14 @@ const defaultService = serviceOptions.some((opt) => opt.value === preselectedSer
     <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
       <!-- Left Editorial CTA Copy -->
       <div class="lg:col-span-5" data-reveal="scroll">
-        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
           04 / CONTATO & DIAGNÓSTICO
         </p>
-        <h2 class="mt-4 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-[var(--ink)]">
-          Peça um <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">protótipo inicial</span> sem compromisso.
+        <h2 class="mt-4 font-brand-heading text-[clamp(2.2rem,4.4vw,3.4rem)] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
+          Peça um <span class="text-[var(--accent)]">protótipo inicial</span> sem compromisso.
         </h2>
         <p class="mt-5 text-base leading-relaxed text-[var(--ink-muted)]">
-          Conte rapidamente sobre o seu negócio. Analisamos sua presença atual e retornamos com uma proposta clara — sem textos robóticos e sem enrolação.
+          Conte rapidamente sobre o seu negócio. Analisamos sua presença atual e retornamos com uma proposta clara, sem textos robóticos e sem enrolação.
         </p>
 
         <div class="mt-6 rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.05] p-4 sm:p-5">
@@ -94,7 +94,7 @@ const defaultService = serviceOptions.some((opt) => opt.value === preselectedSer
             </span>
             <div>
               <p class="font-display text-sm font-bold text-[var(--ink)]">{siteConfig.city}</p>
-              <p class="text-sm text-[var(--ink-muted)]">Base em São Paulo com atendimento 100% online para empresas de todo o Brasil.</p>
+              <p class="text-sm text-[var(--ink-muted)]">Atendimento 100% online para empresas de todo o Brasil e do exterior.</p>
             </div>
           </div>
 
@@ -246,14 +246,11 @@ const defaultService = serviceOptions.some((opt) => opt.value === preselectedSer
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <h3 class="mt-5 font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--ink)]">
+            <h3 class="mt-5 font-brand-heading text-3xl text-[var(--ink)]">
               Recebemos seu pedido!
             </h3>
             <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
-              Obrigado pelo contato. Em até 1 dia útil retornaremos com um diagnóstico inicial.
-              <span class="mt-2 block font-mono text-[11px] uppercase text-[var(--accent)]">
-                [Modo protótipo: dados simulados no console · Supabase pronto para Fase 2]
-              </span>
+              Obrigado pelo contato. Em até 1 dia útil retornaremos com uma primeira análise do seu projeto e os próximos passos.
             </p>
             <button
               id="sclm-form-reset"

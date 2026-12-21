@@ -105,7 +105,7 @@ Para decidirmos juntos antes de fechar a versão final do site:
 7. **Alcance geográfico:**  
    Manter São Paulo como nossa base, mas deixando claro que atendemos empresas de qualquer estado do Brasil (e fora) de forma online.
 8. **Paleta de cores e próximos passos:**  
-   Validar se mantemos a paleta atual (fundo claro + azul cobalto + detalhes em terracota) e alinhar a criação das contas de domínio e banco de dados.
+   Validar a nova **Identidade Visual Oliva** (creme, verde profundo, oliva e ponto coral) já aplicada no protótipo e alinhar a compra do domínio, hospedagem e banco de dados.
 
 ---
 
@@ -125,4 +125,59 @@ Algumas ideias práticas que costumam acelerar muito os primeiros resultados de 
    Além da venda avulsa do site, oferecer um acompanhamento mensal acessível (pequenas atualizações + gestão contínua de anúncios) cria uma base fixa de faturamento todo mês.
 6. **Ativar o WhatsApp Comercial assim que possível:**  
    No Brasil, o dono de pequena empresa prefere resolver rápido no WhatsApp. Assim que tiverem o número comercial, ligar o botão direto no site tende a aumentar bastante o número de conversas.
+7. **Tornar clicável o card de Instagram/Facebook em Anúncios Pagos (Artigo de SEO):**  
+   Transformar o card visual *"Mais clientes vendo a sua marca · Saiba mais"* na página de Anúncios Pagos em um link para um artigo próprio da agência explicando por que vale a pena investir em campanhas pagas, reforçando o posicionamento no Google e a autoridade da marca.
+
+---
+
+## 10. Hospedagem e Domínios (Foco Brasil + Argentina)
+
+Para colocar a agência no ar gastando o mínimo possível e atendendo bem clientes no **Brasil** e na **Argentina** desde o primeiro dia, reunimos abaixo as opções realistas de hospedagem e domínio.
+
+### 10.1. Opções Realistas de Hospedagem (Comparativo Simples)
+
+Todas as opções abaixo **aceitam domínio próprio com certificado de segurança (HTTPS/cadeado) gratuito**:
+
+| Opção | Custo mensal | Aceita domínio próprio? | Uso comercial no plano grátis? | Velocidade Brasil + Argentina | Quando faz sentido usar |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Cloudflare Pages** *(Recomendado)* | **R$ 0/mês** | **Sim** (grátis + SSL) | **Sim** (tráfego ilimitado) | **Excelente** (servidores em São Paulo, Sul do Brasil e Buenos Aires) | **Melhor escolha inicial** para o site da agência e landing pages modernas. Rápido, seguro e sem mensalidade. |
+| **Netlify** | **R$ 0/mês** *(até ~15 GB/mês)* | **Sim** (grátis + SSL) | **Sim** | Boa | Alternativa simples ao Cloudflare Pages caso o volume de acessos seja moderado. |
+| **Hostinger Brasil** | A partir de **~R$ 6 a 12/mês** *(contrato longo)* | **Sim** (+ e-mail profissional incluso) | **Sim** | **Muito boa** (servidor em São Paulo) | Só vale a pena se clientes pedirem sites em **WordPress** ou se quisermos hospedar vários sites tradicionais no mesmo painel. |
+| **Vercel** | **R$ 0 (pessoal)** / **US$ 20/mês (Pro)** | **Sim** (grátis + SSL) | **Não** (uso comercial exige plano pago) | Muito boa (região São Paulo) | Apenas se um projeto futuro exigir recursos avançados pagos que justifiquem US$ 20/mês. |
+
+**Sobre e-mail profissional sem custo (`contato@...`):**  
+Usando **Cloudflare Pages (R$ 0/mês)**, podemos ativar o **Cloudflare Email Routing** (redireciona gratuitamente para o Gmail) ou o **Zoho Mail gratuito** (até 5 contas profissionais com domínio próprio), evitando custos fixos de e-mail no início.
+
+### 10.2. Domínio: Com Hífen (`agencia-sclm`) vs. Sem Hífen (`agenciasclm`)
+
+Para que os clientes nos encontrem mais rápido e sem erros, a melhor prática é **sempre evitar o hífen**:
+
+- **Por que `agenciasclm` (sem hífen) é melhor:**
+  - **Mais fácil de falar e digitar:** em ligações, áudios de WhatsApp ou reuniões, não precisamos explicar *"com tracinho no meio"*.
+  - **Menos perda de visitantes:** quem digita o endereço de cabeça quase sempre esquece o hífen e acaba caindo na versão sem hífen.
+  - **Mais credibilidade:** domínios limpos e curtos passam mais confiança nos resultados do Google e nos anúncios pagos.
+  - **Google:** o buscador entende normalmente palavras juntas (`agenciasclm`); o hífen não traz vantagem real para aparecer melhor.
+
+### 10.3. Extensões Realistas e Onde Comprar
+
+Deixamos de fora extensões caras e pouco conhecidas pelo público comum (como `.digital` ou `.agency`), focando apenas nas duas que realmente geram confiança e custam pouco:
+
+| Extensão | Onde comprar | Preço anual aproximado | Melhor uso |
+| :--- | :--- | :--- | :--- |
+| **`.com.br`** | **Registro.br** (órgão oficial no Brasil) | **R$ 40/ano** | Máxima confiança para pequenas e médias empresas no Brasil (exige CPF ou CNPJ). |
+| **`.com`** | **Cloudflare Registrar** ou **Porkbun** | **~US$ 11 a 12/ano** *(~R$ 65/ano)* | Padrão internacional sem ágio na renovação. Ideal para atender **Brasil + Argentina** e outros países sem parecer limitado a um único mercado. |
+
+### 10.4. Comparativo de Nomes e Estratégia Brasil + Argentina
+
+| Possível domínio | Alcance Brasil | Alcance Argentina / Exterior | Observação prática |
+| :--- | :--- | :--- | :--- |
+| **`agenciasclm.com.br`** | **Máximo** | Médio | Coincide exatamente com o nome da marca; excelente para anúncios e buscas no Brasil. |
+| **`agenciasclm.com`** | **Alto** | **Máximo** | Funciona de forma natural tanto no Brasil quanto na Argentina desde o primeiro dia. |
+| **`sclm.com.br` / `sclm.com`** | **Alto** | **Alto** | Mais curto e elegante para cartão, Instagram e e-mail (`contato@sclm.com`), porém menos descritivo para quem ainda não conhece a sigla. |
+
+**Recomendação prática para não perder nenhum cliente (Brasil + Argentina):**
+1. **Opção mais enxuta (1 domínio):** registrar **`agenciasclm.com`** (~R$ 65/ano na Cloudflare Registrar ou Porkbun), cobrindo Brasil e Argentina com um único endereço neutro.
+2. **Opção ideal (2 domínios — ~R$ 105/ano no total):** registrar **`agenciasclm.com.br`** (Registro.br, R$ 40/ano) **+** **`agenciasclm.com`** (Cloudflare/Porkbun, ~R$ 65/ano). Podemos redirecionar um para o outro — ou usar o `.com.br` focado no Brasil e o `.com` (com opção em espanhol) para a Argentina.
+3. **Custo total estimado do 1º ano (domínio + hospedagem Cloudflare Pages):** entre **R$ 65 e R$ 105 por ano**, com **R$ 0 de mensalidade fixa**.
+
 

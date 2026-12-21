@@ -6,82 +6,198 @@ import { withBase } from '../lib/url';
 
 const platforms = [
   {
-    badge: 'INTENCIONAL',
-    title: 'Google Ads (Pesquisa & Local)',
-    description: 'Apareça no exato momento em que clientes de São Paulo pesquisam pelo seu serviço. Foco total em palavras-chave com intenção real de compra.',
-    bullets: ['Campanhas de rede de pesquisa', 'Negativação contínua de termos ruins', 'Segmentação por bairros e raio em SP'],
-    accent: '#1B3BFF',
+    badge: 'QUEM JÁ PROCURA',
+    title: 'Google Ads (Pesquisa)',
+    description:
+      'Apareça no exato momento em que clientes procuram pelo seu serviço no Google, seja na sua cidade, em todo o Brasil ou fora do país.',
+    bullets: [
+      'Anúncios para quem tem interesse real em comprar',
+      'Filtros para evitar cliques que não viram negócio',
+      'Direcionamento por cidade, estado ou país inteiro',
+    ],
+    metric: '+3x',
+    metricLabel: 'Mais visibilidade para quem já busca pelo seu serviço',
+    accent: '#55682D',
+    badgeText: '#F8F4E6',
   },
   {
     badge: 'DESCOBERTA',
-    title: 'Meta Ads (Instagram & Facebook)',
-    description: 'Anúncios visuais e diretos para gerar reconhecimento local, atrair público qualificado e levar visitantes direto para sua landing page ou contato.',
-    bullets: ['Estruturação de públicos e criativos', 'Testes A/B de mensagens e formatos', 'Remarketing para quem visitou o site'],
-    accent: '#D95D39',
+    title: 'Instagram e Facebook Ads',
+    description:
+      'Anúncios visuais e diretos para apresentar a sua marca para mais pessoas e levar interessados direto para o seu site ou pedido de orçamento.',
+    bullets: [
+      'Campanhas pensadas para chamar atenção no celular',
+      'Testes de mensagens para descobrir o que vende mais',
+      'Anúncios para relembrar quem já visitou a sua página',
+    ],
+    metric: '+40%',
+    metricLabel: 'Mais contatos qualificados com testes contínuos de anúncios',
+    accent: '#242E20',
+    badgeText: '#C4D398',
   },
 ];
 
 const method = [
-  { step: '01', title: 'Rastreamento & Metas', text: 'Configuramos eventos de conversão para medir leads reais — nunca métricas de vaidade.' },
-  { step: '02', title: 'Segmentação Local SP', text: 'Direcionamento geográfico inteligente para evitar desperdício de verba fora da sua área de atendimento.' },
-  { step: '03', title: 'Página + Anúncio Alinhados', text: 'Mensagem do anúncio espelhada na landing page para elevar a taxa de conversão.' },
-  { step: '04', title: 'Relatórios Simples', text: 'Visão clara de investimento, cliques e contatos gerados para tomar decisões tranquilas.' },
+  {
+    step: '01',
+    title: 'Metas Claras',
+    text: 'Acompanhamos o que realmente importa: pessoas chamando e pedindo orçamento, nunca números vazios.',
+  },
+  {
+    step: '02',
+    title: 'Segmentação Regional ou Nacional',
+    text: 'Direcionamos seus anúncios para o público certo, seja na sua cidade, em todo o Brasil ou no exterior, evitando desperdício de verba.',
+  },
+  {
+    step: '03',
+    title: 'Página e Anúncio Alinhados',
+    text: 'Quem clica no anúncio encontra exatamente o que prometemos na página, aumentando suas chances de fechar venda.',
+  },
+  {
+    step: '04',
+    title: 'Relatórios Simples',
+    text: 'Explicamos de forma direta quanto foi investido, quantas pessoas chegaram e como estamos melhorando os resultados.',
+  },
 ];
 
 const faqs = [
   {
     q: 'Qual o investimento mínimo em anúncios para começar?',
-    a: 'Definimos a verba de acordo com o seu nicho e região em São Paulo. Trabalhamos com orçamentos realistas para pequenas e médias empresas validarem retorno antes de escalar.',
+    a: 'Definimos a verba de acordo com o seu negócio e a região que deseja alcançar. Trabalhamos com valores realistas para você validar retorno antes de aumentar o investimento.',
   },
   {
-    q: 'O valor da gestão já inclui o dinheiro gasto no Google/Meta?',
-    a: 'Não. A verba de mídia é paga diretamente por você às plataformas (Google/Meta) com total transparência, separada da nossa taxa de gestão.',
+    q: 'O valor da gestão já inclui o dinheiro gasto no Google e Instagram?',
+    a: 'Não. A verba dos anúncios é paga diretamente por você às plataformas com total transparência, separada do nosso trabalho de gestão.',
   },
   {
     q: 'Preciso ter um site novo antes de anunciar?',
-    a: 'Não é obrigatório, mas uma landing page rápida e focada em conversão reduz o custo por lead e aproveita muito melhor cada clique pago.',
+    a: 'Não é obrigatório, mas uma página clara, rápida no celular e bem estruturada aproveita muito melhor cada clique e aumenta o número de contatos.',
+  },
+  {
+    q: 'Vocês atendem campanhas fora de São Paulo?',
+    a: 'Sim! Gerenciamos campanhas para empresas de todo o Brasil e também para projetos internacionais.',
   },
 ];
 ---
 
 <BaseLayout
-  title={`Gestão de Tráfego Pago em São Paulo (Google & Meta Ads) | ${siteConfig.name}`}
-  description="Campanhas estruturadas no Google Ads e Meta Ads para pequenas e médias empresas em São Paulo gerarem leads previsíveis."
+  title={`Anúncios Pagos no Google e Instagram | ${siteConfig.name}`}
+  description="Campanhas no Google, Instagram e Facebook para atrair mais clientes e pedidos de orçamento em todo o Brasil e no exterior."
 >
-  <!-- Hero -->
+  <!-- Hero with Visual Mockup -->
   <section class="relative overflow-hidden pt-32 pb-20 sm:pt-36 sm:pb-24 arch-grid hairline-b">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-      <div class="max-w-3xl">
-        <a
-          href={withBase('/')}
-          data-reveal="hero"
-          class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--accent)]"
-        >
-          <span>← Voltar ao início</span>
-        </a>
-        <p data-reveal="hero" class="mt-6 font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
-          SERVIÇO 02 / TRÁFEGO PAGO
-        </p>
-        <h1 data-reveal="hero" class="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]">
-          Anúncios sob medida para trazer <span class="font-editorial font-normal text-[1.12em] text-[var(--accent)]">demanda real</span> em São Paulo.
-        </h1>
-        <p data-reveal="hero" class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-          Estruturamos campanhas no Google Ads e Meta Ads com foco geográfico e leitura clara de retorno. Sem promessas milagrosas — estratégia disciplinada para PMEs crescerem com previsibilidade.
-        </p>
-        <div data-reveal="hero" class="mt-8 flex flex-wrap gap-4">
+    <div
+      class="hero-living-spotlight-warm pointer-events-none absolute -top-20 right-[-8%] h-[420px] w-[420px] rounded-full opacity-[0.13] blur-3xl"
+      style="background: radial-gradient(circle, #FF9868 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
           <a
-            href="#contato"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+            href={withBase('/')}
+            class="inline-flex items-center gap-2 font-sans text-[11px] font-bold tracking-[0.16em] text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--accent)]"
           >
-            <span>Solicitar análise de campanhas</span>
-            <span aria-hidden="true">→</span>
+            <span>← Voltar ao início</span>
           </a>
-          <a
-            href={withBase('/criacao-de-sites')}
-            class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-black/30"
-          >
-            <span>Ver criação de sites</span>
-          </a>
+          <p class="mt-6 font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
+            SERVIÇO 02 / ANÚNCIOS PAGOS
+          </p>
+          <h1 class="mt-4 font-brand-heading text-[clamp(2.6rem,5.4vw,4.5rem)] leading-[1.06] tracking-[-0.02em] text-[var(--ink)]">
+            Anúncios estratégicos para trazer <span class="text-[var(--accent)]">clientes todos os dias</span><span class="ml-1 inline-block h-[0.18em] w-[0.18em] rounded-full bg-[var(--ink)] align-baseline" aria-hidden="true"></span>
+          </h1>
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            Criamos e acompanhamos campanhas no Google, Instagram e Facebook para colocar sua empresa na frente de quem realmente tem interesse no seu serviço. Na sua região, em todo o Brasil ou no exterior.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#contato"
+              class="magnetic-btn inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-bold text-[var(--canvas)] transition-colors duration-300 hover:bg-[var(--accent-hover)]"
+            >
+              <span>Solicitar análise de campanhas</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={withBase('/criacao-de-sites')}
+              class="magnetic-btn inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/18 bg-white px-6 py-4 text-sm font-bold text-[var(--ink)] transition-colors hover:border-[var(--ink)]/35"
+            >
+              <span>Ver criação de sites</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Mockup: Google Ad + Instagram/Meta Ad -->
+        <div class="relative lg:col-span-5">
+          <div class="relative mx-auto max-w-md space-y-4 lg:max-w-none">
+            <!-- Google Search Ad Card -->
+            <div class="rounded-2xl border border-[var(--ink)]/12 bg-white p-5 shadow-[0_18px_45px_-24px_rgba(36,46,32,0.18)]">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[10px] font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
+                  Patrocinado · Google
+                </span>
+                <span class="text-[10px] font-bold text-[var(--accent)]">Topo das buscas</span>
+              </div>
+              <div class="mt-3 flex items-center gap-2 rounded-xl bg-[var(--canvas)] px-3 py-2 text-xs text-[var(--ink-muted)]">
+                <svg class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <span>melhor serviço perto de mim</span>
+              </div>
+              <div class="mt-3">
+                <p class="text-sm font-bold text-[var(--accent)]">
+                  Sua Empresa | Peça seu orçamento hoje
+                </p>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  Atendimento rápido, qualidade comprovada e resposta direta para o que você precisa.
+                </p>
+              </div>
+            </div>
+
+            <!-- Instagram / Meta Ad Card (inspired by Brand Guide p.5) -->
+            <div class="relative overflow-hidden rounded-[26px] border border-[var(--ink)]/12 bg-[var(--olive-light)] p-6 text-[var(--ink)] shadow-[0_26px_60px_-24px_rgba(36,46,32,0.22)]">
+              <div class="flex items-center justify-between">
+                <span class="font-sans text-[10px] font-bold tracking-[0.2em] uppercase">
+                  INSTAGRAM &amp; FACEBOOK
+                </span>
+                <span class="rounded-full bg-[var(--ink)] px-2.5 py-0.5 font-sans text-[9px] font-bold text-[var(--canvas)] uppercase">
+                  Anúncio
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-end justify-between gap-4">
+                <div>
+                  <p class="font-brand-heading text-3xl leading-[1.08] tracking-[-0.02em]">
+                    Mais clientes<br />vendo a sua marca.
+                  </p>
+                  <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2 text-[11px] font-bold text-[var(--canvas)]">
+                    Saiba mais →
+                  </span>
+                </div>
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--ink)]" aria-hidden="true">
+                  <span class="h-7 w-7 rounded-full bg-[var(--signal)]"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Campaign Result Chip -->
+            <div class="animate-float-delayed inline-flex items-center gap-3.5 rounded-2xl border border-white/15 bg-[var(--ink)] px-5 py-3.5 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(36,46,32,0.34)]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--signal)]/20 text-[var(--signal)]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                  <polyline points="16 7 22 7 22 13" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-brand-heading text-base leading-none text-[var(--olive-light)]">Resultados da campanha</p>
+                <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.12em] text-white/65 uppercase">
+                  +38 novos contatos · Brasil e exterior
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -90,34 +206,45 @@ const faqs = [
   <!-- Platforms Grid -->
   <section class="py-20 sm:py-24 hairline-b">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-      <div class="grid gap-7 lg:grid-cols-2">
-        {platforms.map((platform, idx) => (
+      <div class="grid gap-7 lg:grid-cols-2" data-card-group>
+        {platforms.map((platform) => (
           <article
-            data-reveal="scroll"
-            data-delay={String(idx * 0.08)}
-            class="flex flex-col justify-between rounded-[28px] border border-black/10 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(17,19,21,0.14)] sm:p-10"
+            data-card-reveal
+            class="flex flex-col justify-between rounded-[28px] border border-[var(--ink)]/12 bg-white p-8 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(36,46,32,0.14)] sm:p-10"
           >
             <div>
               <span
-                class="inline-flex items-center rounded-full px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase"
-                style={`background-color: ${platform.accent};`}
+                class="inline-flex items-center rounded-full px-3.5 py-1 font-sans text-[10px] font-bold tracking-[0.14em] uppercase"
+                style={`background-color: ${platform.accent}; color: ${platform.badgeText};`}
               >
                 {platform.badge}
               </span>
-              <h2 class="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+              <h2 class="mt-5 font-brand-heading text-3xl text-[var(--ink)] sm:text-4xl">
                 {platform.title}
               </h2>
               <p class="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                 {platform.description}
               </p>
-              <ul class="mt-6 space-y-2.5 border-t border-black/8 pt-6 text-sm text-[var(--ink)]">
+              <ul class="mt-6 space-y-2.5 border-t border-[var(--ink)]/10 pt-6 text-sm text-[var(--ink)]">
                 {platform.bullets.map((bullet) => (
                   <li class="flex items-center gap-2.5">
-                    <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${platform.accent};`}></span>
+                    <span class="h-2 w-2 shrink-0 rounded-full" style={`background-color: ${platform.accent};`}></span>
                     <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div class="mt-8 flex items-center gap-4 rounded-2xl border border-[var(--ink)]/10 bg-[var(--canvas)] px-5 py-4">
+              <p
+                class="shrink-0 font-brand-heading text-4xl leading-none sm:text-5xl"
+                style={`color: ${platform.accent};`}
+              >
+                {platform.metric}
+              </p>
+              <p class="text-xs font-bold leading-snug text-[var(--ink)] sm:text-sm">
+                {platform.metricLabel}
+              </p>
             </div>
           </article>
         ))}
@@ -129,11 +256,11 @@ const faqs = [
   <section class="bg-[var(--ink)] py-20 text-[var(--canvas)] sm:py-24">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
       <div class="max-w-2xl" data-reveal="scroll">
-        <p class="font-mono text-[11px] tracking-[0.16em] text-[#9EB0FF] uppercase">
-          Metodologia orientada a dados
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--olive-light)] uppercase">
+          Nosso jeito de trabalhar
         </p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">
-          Cada etapa pensada para proteger o seu <span class="font-editorial font-normal text-[1.12em] text-[#9EB0FF]">orçamento.</span>
+        <h2 class="mt-3 font-brand-heading text-3xl leading-[1.14] sm:text-4xl">
+          Cada etapa pensada para proteger o seu <span class="text-[var(--olive-light)]">orçamento</span><span class="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[var(--signal)] align-baseline" aria-hidden="true"></span>
         </h2>
       </div>
 
@@ -142,11 +269,11 @@ const faqs = [
           <div
             data-reveal="scroll"
             data-delay={String(idx * 0.06)}
-            class="rounded-2xl border border-white/12 bg-white/[0.04] p-6"
+            class="rounded-2xl border border-white/14 bg-white/[0.05] p-6"
           >
-            <span class="font-mono text-xs text-[#9EB0FF]">{item.step}</span>
-            <h3 class="mt-4 font-display text-lg font-bold text-white">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-white/65">{item.text}</p>
+            <span class="font-sans text-xs font-bold tracking-[0.12em] text-[var(--olive-light)]">{item.step}</span>
+            <h3 class="mt-4 font-brand-heading text-xl text-[var(--canvas)]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/70">{item.text}</p>
           </div>
         ))}
       </div>
@@ -157,20 +284,20 @@ const faqs = [
   <section class="py-20 sm:py-24 hairline-b">
     <div class="mx-auto max-w-4xl px-5 sm:px-8 lg:px-10">
       <div class="text-center" data-reveal="scroll">
-        <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--accent)] uppercase">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
           Perguntas frequentes
         </p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
-          Dúvidas sobre tráfego pago
+        <h2 class="mt-3 font-brand-heading text-3xl sm:text-4xl">
+          Dúvidas sobre anúncios pagos
         </h2>
       </div>
 
       <div class="mt-12 space-y-3" data-reveal="scroll" data-delay="0.08">
         {faqs.map((faq) => (
-          <details class="group rounded-2xl border border-black/10 bg-white px-6 py-5 transition-colors open:border-[var(--accent)]/40">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-[var(--ink)]">
+          <details class="group rounded-2xl border border-[var(--ink)]/12 bg-white px-6 py-5 transition-colors open:border-[var(--accent)]/45">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-brand-heading text-xl text-[var(--ink)]">
               <span>{faq.q}</span>
-              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-xl font-normal leading-none text-[var(--ink)]">
+              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] font-sans text-xl font-bold leading-none text-[var(--ink)]">
                 +
               </span>
             </summary>
