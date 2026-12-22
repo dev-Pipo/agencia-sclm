@@ -1,22 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import ServicesPreview from '../components/ServicesPreview.astro';
-import DemosShowcase from '../components/DemosShowcase.astro';
-import ProcessTimeline from '../components/ProcessTimeline.astro';
-import ContactSection from '../components/ContactSection.astro';
-import { siteConfig } from '../config/site';
+import HomeView from '../views/HomeView.astro';
 ---
-
-<BaseLayout
-  title={`${siteConfig.name} | Criação de Sites e Anúncios Pagos`}
-  description={siteConfig.description}
->
-  <Hero />
-  <Marquee />
-  <ServicesPreview />
-  <DemosShowcase />
-  <ProcessTimeline />
-  <ContactSection />
-</BaseLayout>
+<HomeView lang="pt" />

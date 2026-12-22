@@ -1,16 +1,31 @@
 ---
-import { siteConfig } from '../config/site';
+import { getDict, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+
+const steps = [
+  { number: '01', title: dict.process.p1Title, duration: dict.process.p1Duration, description: dict.process.p1Desc },
+  { number: '02', title: dict.process.p2Title, duration: dict.process.p2Duration, description: dict.process.p2Desc },
+  { number: '03', title: dict.process.p3Title, duration: dict.process.p3Duration, description: dict.process.p3Desc },
+  { number: '04', title: dict.process.p4Title, duration: dict.process.p4Duration, description: dict.process.p4Desc },
+];
 ---
 
 <section data-process-section class="relative py-24 sm:py-28 lg:py-32 hairline-b">
   <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
     <div class="max-w-2xl" data-reveal="scroll">
       <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
-        03 / COMO TRABALHAMOS
+        {dict.process.eyebrow}
       </p>
-      <h2 class="mt-4 font-brand-heading text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
-        Do primeiro contato ao lançamento em <span class="text-[var(--accent)]">quatro etapas.</span>
-      </h2>
+      <h2
+        class="mt-4 font-brand-heading text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]"
+        set:html={dict.process.titleHtml}
+      />
     </div>
 
     <!-- Animated ScrollTrigger Progress Track -->
@@ -24,7 +39,7 @@ import { siteConfig } from '../config/site';
       </div>
 
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-        {siteConfig.processSteps.map((step, index) => (
+        {steps.map((step, index) => (
           <div
             data-process-step
             data-step-active="false"

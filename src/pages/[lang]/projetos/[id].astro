@@ -1,0 +1,23 @@
+---
+import ProjectDetailView from '../../../views/ProjectDetailView.astro';
+import { siteConfig, type ConceptualDemo } from '../../../config/site';
+import type { SupportedLang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  const langs: SupportedLang[] = ['es', 'en'];
+  return langs.flatMap((lang) =>
+    siteConfig.demos.map((demo) => ({
+      params: { lang, id: demo.id },
+      props: { demo },
+    }))
+  );
+}
+
+interface Props {
+  demo: ConceptualDemo;
+}
+
+const { lang } = Astro.params as { lang: SupportedLang };
+const { demo } = Astro.props;
+---
+<ProjectDetailView lang={lang} demo={demo} />

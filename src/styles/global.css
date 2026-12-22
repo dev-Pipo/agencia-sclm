@@ -40,6 +40,12 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
 body {
   background-color: var(--canvas);
   color: var(--ink);
@@ -230,6 +236,30 @@ body {
 .hero-rise-2 { animation-delay: 0.12s; }
 .hero-rise-3 { animation-delay: 0.20s; }
 .hero-rise-4 { animation-delay: 0.28s; }
+
+/* Zero-JS Hero conversion bar-chart growth */
+@keyframes sclm-bar-grow {
+  from {
+    opacity: 0.4;
+    transform: scaleY(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+[data-hero-bar] {
+  transform-origin: bottom center;
+  animation: sclm-bar-grow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-hero-bar]:nth-child(1) { animation-delay: 0.12s; }
+[data-hero-bar]:nth-child(2) { animation-delay: 0.18s; }
+[data-hero-bar]:nth-child(3) { animation-delay: 0.24s; }
+[data-hero-bar]:nth-child(4) { animation-delay: 0.30s; }
+[data-hero-bar]:nth-child(5) { animation-delay: 0.36s; }
+[data-hero-bar]:nth-child(6) { animation-delay: 0.42s; }
 
 /* Spotlight card hover effect */
 .spotlight-card {

@@ -1,13 +1,32 @@
 ---
 import { siteConfig } from '../config/site';
-import { withBase } from '../lib/url';
+import { getDict, localizePath, switchLangPath, type SupportedLang } from '../lib/i18n';
 import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+
+const navItems = [
+  { label: dict.nav.home, href: '/' },
+  { label: dict.nav.sites, href: '/criacao-de-sites' },
+  { label: dict.nav.ads, href: '/trafego-pago' },
+  { label: dict.nav.projects, href: '/projetos' },
+  { label: dict.nav.contact, href: '/contato' },
+];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => {
-  const target = withBase(href).replace(/\/$/, '') || '/';
+  const target = localizePath(href, lang).replace(/\/$/, '') || '/';
   return href === '/' ? currentPath === target : currentPath.startsWith(target);
 };
+
+const ptHref = switchLangPath(Astro.url.pathname, 'pt');
+const esHref = switchLangPath(Astro.url.pathname, 'es');
+const enHref = switchLangPath(Astro.url.pathname, 'en');
 ---
 
 <header
@@ -15,36 +34,70 @@ const isActive = (href: string) => {
   class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   data-scrolled="false"
 >
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+  <div class="mx-auto flex h-[84px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
     <!-- Brand -->
     <a
-      href={withBase('/')}
-      class="group inline-flex items-center transition-opacity hover:opacity-85"
-      aria-label={`${siteConfig.name}, ir para início`}
+      href={localizePath('/', lang)}
+      class="group inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
+      aria-label={`${siteConfig.name}`}
     >
       <BrandLogo variant="reduzida" surface="light" />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
-      {siteConfig.navLinks.slice(0, 4).map((link) => (
+    <nav class="hidden flex-1 items-center justify-center gap-8 md:flex" aria-label="Navegação principal">
+      {navItems.slice(0, 4).map((link) => (
         <a
-          href={withBase(link.href)}
+          href={localizePath(link.href, lang)}
           data-active={isActive(link.href) ? 'true' : 'false'}
-          class="nav-link-underline text-sm font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] data-[active=true]:text-[var(--ink)]"
+          class="nav-link-underline whitespace-nowrap text-[15px] font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] data-[active=true]:text-[var(--ink)]"
         >
           {link.label}
         </a>
       ))}
     </nav>
 
-    <!-- Desktop CTA -->
-    <div class="hidden items-center gap-3 md:flex">
-      <a
-        href={withBase('/contato')}
-        class="group inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-bold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] hover:shadow-lg hover:shadow-[var(--accent)]/20"
+    <!-- Desktop CTA + Subtle Language Switcher -->
+    <div class="hidden shrink-0 items-center gap-3 md:flex">
+      <div
+        class="inline-flex items-center gap-0.5 rounded-full border border-[var(--ink)]/10 bg-white/45 p-0.5"
+        role="group"
+        aria-label="Idioma"
       >
-        <span>Solicitar Diagnóstico</span>
+        <a
+          href={ptHref}
+          data-lang-link="pt"
+          data-active={lang === 'pt' ? 'true' : 'false'}
+          aria-current={lang === 'pt' ? 'true' : undefined}
+          class="rounded-full px-2 py-1 text-[10px] font-bold tracking-[0.06em] text-[var(--ink-muted)]/75 transition-colors hover:text-[var(--ink)] data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]"
+        >
+          PT
+        </a>
+        <a
+          href={esHref}
+          data-lang-link="es"
+          data-active={lang === 'es' ? 'true' : 'false'}
+          aria-current={lang === 'es' ? 'true' : undefined}
+          class="rounded-full px-2 py-1 text-[10px] font-bold tracking-[0.06em] text-[var(--ink-muted)]/75 transition-colors hover:text-[var(--ink)] data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]"
+        >
+          ES
+        </a>
+        <a
+          href={enHref}
+          data-lang-link="en"
+          data-active={lang === 'en' ? 'true' : 'false'}
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class="rounded-full px-2 py-1 text-[10px] font-bold tracking-[0.06em] text-[var(--ink-muted)]/75 transition-colors hover:text-[var(--ink)] data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]"
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        href={localizePath('/contato', lang)}
+        class="group inline-flex min-w-[188px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--ink)] px-6 py-3 text-[15px] font-bold text-[var(--canvas)] transition-all duration-300 hover:bg-[var(--accent)] hover:shadow-lg hover:shadow-[var(--accent)]/20"
+      >
+        <span>{dict.nav.cta}</span>
         <svg
           class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           viewBox="0 0 24 24"
@@ -87,9 +140,9 @@ const isActive = (href: string) => {
     class="hidden border-b border-[var(--ink)]/12 bg-[var(--canvas)]/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden"
   >
     <nav class="flex flex-col gap-1" aria-label="Menu mobile">
-      {siteConfig.navLinks.map((link) => (
+      {navItems.map((link) => (
         <a
-          href={withBase(link.href)}
+          href={localizePath(link.href, lang)}
           class:list={[
             'rounded-xl px-4 py-3 font-brand-heading text-xl transition-colors',
             isActive(link.href)
@@ -101,12 +154,23 @@ const isActive = (href: string) => {
         </a>
       ))}
       <a
-        href={withBase('/contato')}
+        href={localizePath('/contato', lang)}
         class="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-[var(--canvas)]"
       >
-        <span>Solicitar Diagnóstico Grátis</span>
+        <span>{dict.nav.ctaMobile}</span>
         <span aria-hidden="true">→</span>
       </a>
+      <div
+        class="mt-3 flex items-center justify-center gap-1 text-[11px] font-bold text-[var(--ink-muted)]"
+        role="group"
+        aria-label="Idioma"
+      >
+        <a href={ptHref} data-lang-link="pt" data-active={lang === 'pt' ? 'true' : 'false'} class="rounded-full px-3 py-1 data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]">PT</a>
+        <span aria-hidden="true">·</span>
+        <a href={esHref} data-lang-link="es" data-active={lang === 'es' ? 'true' : 'false'} class="rounded-full px-3 py-1 data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]">ES</a>
+        <span aria-hidden="true">·</span>
+        <a href={enHref} data-lang-link="en" data-active={lang === 'en' ? 'true' : 'false'} class="rounded-full px-3 py-1 data-[active=true]:bg-[var(--surface)] data-[active=true]:text-[var(--ink)]">EN</a>
+      </div>
     </nav>
   </div>
 </header>

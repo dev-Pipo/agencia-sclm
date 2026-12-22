@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import ServicesPreview from '../components/ServicesPreview.astro';
+import DemosShowcase from '../components/DemosShowcase.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { siteConfig } from '../config/site';
+import { getDict, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+
+const pageTitle =
+  lang === 'es'
+    ? `${siteConfig.name} | Creación de Sitios Web y Anuncios Pagos`
+    : lang === 'en'
+      ? `${siteConfig.name} | Custom Websites & Paid Ads`
+      : `${siteConfig.name} | Criação de Sites e Anúncios Pagos`;
+
+const pageDesc =
+  lang === 'es'
+    ? 'Creación de sitios modernos y rápidos en celular y gestión de anuncios en Google e Instagram para pequeñas y medianas empresas.'
+    : lang === 'en'
+      ? 'Custom fast mobile websites and Google & Instagram ad campaigns built to win more clients for growing businesses.'
+      : siteConfig.description;
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Hero lang={lang} />
+  <Marquee lang={lang} />
+  <ServicesPreview lang={lang} />
+  <DemosShowcase lang={lang} />
+  <ProcessTimeline lang={lang} />
+  <ContactSection lang={lang} />
+</BaseLayout>

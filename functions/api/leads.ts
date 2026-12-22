@@ -36,6 +36,14 @@ export const onRequestPost = async (context: {
       );
     }
 
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!/^[\d+\-()\s]+$/.test(phone) || phoneDigits.length < 8 || phoneDigits.length > 15) {
+      return Response.json(
+        { ok: false, error: 'Informe um número de WhatsApp ou telefone válido.' },
+        { status: 400 }
+      );
+    }
+
     const webhookUrl = context.env.LEADS_WEBHOOK_URL;
     if (!webhookUrl) {
       return Response.json(

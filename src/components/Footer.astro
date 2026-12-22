@@ -1,7 +1,38 @@
 ---
 import { siteConfig } from '../config/site';
-import { withBase } from '../lib/url';
+import { getDict, localizePath, switchLangPath, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
 const year = new Date().getFullYear();
+
+const whatsappHref = siteConfig.features.whatsAppNumber
+  ? `https://wa.me/${siteConfig.features.whatsAppNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+      dict.whatsapp.message
+    )}`
+  : '#';
+
+const navItems = [
+  { label: dict.nav.home, href: '/' },
+  { label: dict.nav.sites, href: '/criacao-de-sites' },
+  { label: dict.nav.ads, href: '/trafego-pago' },
+  { label: dict.nav.projects, href: '/projetos' },
+  { label: dict.nav.contact, href: '/contato' },
+];
+
+const serviceItems = [
+  { label: dict.services.s1Title, href: '/criacao-de-sites' },
+  { label: dict.services.s2Title, href: '/trafego-pago' },
+  { label: dict.services.s3Title, href: '/contato?servico=pack-combinado' },
+];
+
+const ptHref = switchLangPath(Astro.url.pathname, 'pt');
+const esHref = switchLangPath(Astro.url.pathname, 'es');
+const enHref = switchLangPath(Astro.url.pathname, 'en');
 ---
 
 <footer class="relative overflow-hidden bg-[var(--ink)] text-[var(--canvas)]">
@@ -13,17 +44,15 @@ const year = new Date().getFullYear();
       <div class="lg:col-span-5">
         <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-white/80 uppercase">
           <span class="signal-dot"></span>
-          <span>{siteConfig.regionLabel}</span>
+          <span>{dict.hero.region}</span>
         </div>
-        <h2 class="mt-6 max-w-md font-brand-heading text-3xl leading-[1.12] tracking-[-0.015em] text-[var(--canvas)] sm:text-4xl">
-          Vamos tirar o seu site do comum e <span class="text-[var(--olive-light)]">atrair clientes</span> de verdade.
-        </h2>
+        <h2 class="mt-6 max-w-md font-brand-heading text-3xl leading-[1.12] tracking-[-0.015em] text-[var(--canvas)] sm:text-4xl" set:html={dict.footer.headlineHtml} />
         <div class="mt-7">
           <a
-            href={withBase('/contato')}
+            href={localizePath('/contato', lang)}
             class="group inline-flex items-center gap-2.5 rounded-full bg-[var(--olive-light)] px-6 py-3.5 text-sm font-bold text-[var(--ink)] transition-all duration-300 hover:bg-[var(--signal)]"
           >
-            <span>Pedir protótipo inicial grátis</span>
+            <span>{dict.footer.cta}</span>
             <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
@@ -34,11 +63,11 @@ const year = new Date().getFullYear();
 
       <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-12">
         <div>
-          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Navegação</p>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">{dict.footer.colNav}</p>
           <ul class="mt-5 space-y-3 text-sm text-white/75">
-            {siteConfig.navLinks.map((link) => (
+            {navItems.map((link) => (
               <li>
-                <a href={withBase(link.href)} class="transition-colors hover:text-white">
+                <a href={localizePath(link.href, lang)} class="transition-colors hover:text-white">
                   {link.label}
                 </a>
               </li>
@@ -47,12 +76,12 @@ const year = new Date().getFullYear();
         </div>
 
         <div>
-          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Serviços</p>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">{dict.footer.colServices}</p>
           <ul class="mt-5 space-y-3 text-sm text-white/75">
-            {siteConfig.services.map((service) => (
+            {serviceItems.map((service) => (
               <li>
-                <a href={withBase(service.href)} class="transition-colors hover:text-white">
-                  {service.shortTitle}
+                <a href={localizePath(service.href, lang)} class="transition-colors hover:text-white">
+                  {service.label}
                 </a>
               </li>
             ))}
@@ -60,16 +89,29 @@ const year = new Date().getFullYear();
         </div>
 
         <div class="col-span-2 sm:col-span-1">
-          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">Contato</p>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">{dict.footer.colContact}</p>
           <ul class="mt-5 space-y-3 text-sm text-white/75">
+            {siteConfig.features.enableWhatsApp && siteConfig.features.whatsAppNumber && (
+              <li>
+                <a
+                  data-whatsapp-link
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-[var(--olive-light)] transition-colors hover:text-[var(--signal)]"
+                >
+                  WhatsApp: {siteConfig.features.whatsAppNumber}
+                </a>
+              </li>
+            )}
             <li>
               <a href={`mailto:${siteConfig.email}`} class="break-all transition-colors hover:text-white">
                 {siteConfig.email}
               </a>
             </li>
-            <li class="text-white/55">{siteConfig.city}</li>
+            <li class="text-white/55">{dict.contact.locationTitle}</li>
             <li class="font-sans text-[11px] font-bold tracking-[0.08em] text-white/50 uppercase">
-              Atendimento online para Brasil e exterior
+              {dict.footer.onlineNote}
             </li>
           </ul>
         </div>
@@ -96,10 +138,23 @@ const year = new Date().getFullYear();
 
     <!-- Bottom bar -->
     <div class="flex flex-col items-start justify-between gap-4 pt-6 text-xs text-white/55 hairline-dark-t sm:flex-row sm:items-center">
-      <p>© {year} {siteConfig.name}. Todos os direitos reservados.</p>
-      <p class="font-sans text-[11px] font-bold tracking-[0.12em] uppercase">
-        São Paulo · Atendimento para todo o Brasil e exterior
-      </p>
+      <p>© {year} {siteConfig.name}. {dict.footer.rights}</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <div
+          class="inline-flex items-center gap-1 text-[10px] font-bold tracking-[0.1em] text-white/45 uppercase"
+          role="group"
+          aria-label="Idioma"
+        >
+          <a href={ptHref} data-lang-link="pt" data-active={lang === 'pt' ? 'true' : 'false'} class="px-1.5 py-0.5 transition-colors hover:text-white data-[active=true]:text-[var(--olive-light)]">PT</a>
+          <span aria-hidden="true">·</span>
+          <a href={esHref} data-lang-link="es" data-active={lang === 'es' ? 'true' : 'false'} class="px-1.5 py-0.5 transition-colors hover:text-white data-[active=true]:text-[var(--olive-light)]">ES</a>
+          <span aria-hidden="true">·</span>
+          <a href={enHref} data-lang-link="en" data-active={lang === 'en' ? 'true' : 'false'} class="px-1.5 py-0.5 transition-colors hover:text-white data-[active=true]:text-[var(--olive-light)]">EN</a>
+        </div>
+        <p class="font-sans text-[11px] font-bold tracking-[0.12em] uppercase">
+          {dict.footer.bottomRegion}
+        </p>
+      </div>
     </div>
   </div>
 </footer>

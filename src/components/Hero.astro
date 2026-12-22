@@ -1,6 +1,12 @@
 ---
-import { siteConfig } from '../config/site';
-import { withBase } from '../lib/url';
+import { getDict, localizePath, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
 ---
 
 <section class="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 arch-grid hairline-b">
@@ -25,30 +31,26 @@ import { withBase } from '../lib/url';
         >
           <span class="signal-dot"></span>
           <span class="font-sans text-[11px] font-bold tracking-[0.16em] text-[var(--ink)] uppercase">
-            {siteConfig.regionLabel}
+            {dict.hero.region}
           </span>
         </div>
 
         <h1
           class="mt-7 font-brand-heading text-[clamp(2.85rem,6vw,5rem)] leading-[1.04] tracking-[-0.02em] text-[var(--ink)]"
-        >
-          Ajudamos o seu negócio a <span class="text-[var(--accent)]">crescer</span> e conquistar mais clientes no digital<span class="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[var(--ink)] align-baseline" aria-hidden="true"></span>
-        </h1>
+          set:html={dict.hero.titleHtml}
+        />
 
         <p
           class="hero-rise hero-rise-3 mt-7 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
-        >
-          Somos o seu parceiro para vender mais pela internet: criamos sites modernos que abrem rápido no celular e campanhas no
-          <strong class="font-semibold text-[var(--ink)]">Google</strong> e no
-          <strong class="font-semibold text-[var(--ink)]">Instagram</strong> pensadas para trazer pedidos de orçamento todos os dias.
-        </p>
+          set:html={dict.hero.subtitleHtml}
+        />
 
         <div class="hero-rise hero-rise-4 mt-9 flex flex-wrap items-center gap-4">
           <a
             href="#contato"
             class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-bold text-[var(--canvas)] shadow-xl shadow-[var(--accent)]/20 transition-colors duration-300 hover:bg-[var(--accent-hover)]"
           >
-            <span>Solicitar protótipo grátis</span>
+            <span>{dict.hero.ctaPrimary}</span>
             <svg
               class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
               viewBox="0 0 24 24"
@@ -65,44 +67,51 @@ import { withBase } from '../lib/url';
           </a>
 
           <a
-            href={withBase('/projetos')}
+            href={localizePath('/projetos', lang)}
             class="magnetic-btn group inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/18 bg-white/75 px-6 py-4 text-sm font-bold text-[var(--ink)] backdrop-blur-sm transition-colors duration-300 hover:border-[var(--ink)]/35 hover:bg-white"
           >
-            <span>Ver exemplos de projetos</span>
+            <span>{dict.hero.ctaSecondary}</span>
             <span class="font-sans text-xs font-bold text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-0.5">03</span>
           </a>
         </div>
 
-        <!-- Free prototype reassurance -->
-        <p class="hero-rise hero-rise-4 mt-4 inline-flex items-center gap-2 text-xs font-medium text-[var(--ink-muted)] sm:text-[13px]">
-          <span
-            class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]"
-            aria-hidden="true"
-          >
-            <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </span>
-          <span>
-            <strong class="font-semibold text-[var(--ink)]">100% grátis e sem compromisso</strong> · Veja uma ideia visual do seu site antes de decidir investir
-          </span>
-        </p>
+        <!-- Highlighted Free Prototype + Diagnosis Card -->
+        <div class="hero-rise hero-rise-4 mt-5 max-w-lg rounded-2xl border border-[var(--accent)]/25 bg-[var(--olive-light)]/25 px-4 py-3">
+          <div class="flex items-start gap-2.5">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--canvas)]"
+              aria-hidden="true"
+            >
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <div class="text-xs leading-snug sm:text-[13px]">
+              <p class="font-bold text-[var(--ink)]">
+                {dict.hero.freeBadgeTitle}
+              </p>
+              <p class="mt-0.5 text-[var(--ink-muted)]">
+                {dict.hero.freeBadgeSub}
+              </p>
+            </div>
+          </div>
+        </div>
 
         <!-- Micro proof strip -->
         <div
           class="hero-rise hero-rise-4 mt-12 grid max-w-lg grid-cols-3 gap-6 pt-8 hairline-t"
         >
           <div>
-            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">Rápido</p>
-            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Abre no celular</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">{dict.hero.proof1Title}</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">{dict.hero.proof1Sub}</p>
           </div>
           <div>
-            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">100%</p>
-            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Sob medida</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">{dict.hero.proof2Title}</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">{dict.hero.proof2Sub}</p>
           </div>
           <div>
-            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">Google</p>
-            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Fácil de achar</p>
+            <p class="font-brand-heading text-2xl text-[var(--ink)] sm:text-3xl">{dict.hero.proof3Title}</p>
+            <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">{dict.hero.proof3Sub}</p>
           </div>
         </div>
       </div>
@@ -138,14 +147,12 @@ import { withBase } from '../lib/url';
 
               <div class="rounded-2xl bg-[var(--ink)] p-5 text-[var(--canvas)]">
                 <span class="inline-block rounded-full bg-white/10 px-2.5 py-0.5 font-sans text-[9px] font-bold tracking-[0.16em] text-[var(--olive-light)] uppercase">
-                  Nova Landing Page
+                  {dict.hero.bentoBadge}
                 </span>
-                <p class="mt-3 font-brand-heading text-2xl leading-[1.12]">
-                  Mais confiança em <span class="text-[var(--olive-light)]">cada clique</span><span class="ml-1 inline-block h-2 w-2 rounded-full bg-[var(--signal)] align-baseline" aria-hidden="true"></span>
-                </p>
+                <p class="mt-3 font-brand-heading text-2xl leading-[1.12]" set:html={dict.hero.bentoTitleHtml} />
                 <div class="mt-4 flex items-center gap-2">
                   <span class="inline-flex h-7 items-center rounded-full bg-[var(--olive-light)] px-3.5 text-[10px] font-bold text-[var(--ink)]">
-                    Pedir orçamento →
+                    {dict.hero.bentoCta}
                   </span>
                   <span class="h-1.5 w-14 rounded-full bg-white/20"></span>
                 </div>
@@ -155,10 +162,10 @@ import { withBase } from '../lib/url';
               <div class="rounded-2xl bg-[var(--canvas)] p-4">
                 <div class="flex items-center justify-between">
                   <span class="font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">
-                    Pedidos de orçamento
+                    {dict.hero.bentoChartLabel}
                   </span>
                   <span class="rounded-full bg-[var(--accent)]/12 px-2 py-0.5 font-sans text-[10px] font-bold text-[var(--accent)]">
-                    Em alta
+                    {dict.hero.bentoChartBadge}
                   </span>
                 </div>
                 <div class="mt-4 flex h-16 items-end gap-2" data-hero-chart aria-hidden="true">
@@ -181,9 +188,9 @@ import { withBase } from '../lib/url';
               </svg>
             </div>
             <div class="pr-2">
-              <p class="font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">Velocidade</p>
-              <p class="font-brand-heading text-base text-[var(--ink)]">Abre na hora</p>
-              <p class="text-[11px] font-bold text-[var(--accent)]">Leve no celular e no Wi-Fi</p>
+              <p class="font-sans text-[10px] font-bold tracking-[0.14em] text-[var(--ink-muted)] uppercase">{dict.hero.speedLabel}</p>
+              <p class="font-brand-heading text-base text-[var(--ink)]">{dict.hero.speedTitle}</p>
+              <p class="text-[11px] font-bold text-[var(--accent)]">{dict.hero.speedSub}</p>
             </div>
           </div>
 
@@ -196,8 +203,8 @@ import { withBase } from '../lib/url';
               </svg>
             </span>
             <div>
-              <p class="font-brand-heading text-base leading-none text-[var(--olive-light)]">Mais clientes</p>
-              <p class="mt-1 font-sans text-[9px] font-bold tracking-[0.14em] text-white/65 uppercase">Google + Instagram</p>
+              <p class="font-brand-heading text-base leading-none text-[var(--olive-light)]">{dict.hero.campaignTitle}</p>
+              <p class="mt-1 font-sans text-[9px] font-bold tracking-[0.14em] text-white/65 uppercase">{dict.hero.campaignSub}</p>
             </div>
           </div>
         </div>

@@ -59,8 +59,8 @@ export const siteConfig = {
   description:
     'Criação de sites modernos e rápidos no celular e gestão de anúncios no Google e Instagram para pequenas e médias empresas atraírem mais clientes.',
   features: {
-    enableWhatsApp: false,
-    whatsAppNumber: '',
+    enableWhatsApp: true,
+    whatsAppNumber: '+55 11 96623-6367',
     whatsAppMessage: 'Olá! Gostaria de solicitar um diagnóstico gratuito para minha empresa.',
   },
   navLinks: [

@@ -1,6 +1,14 @@
 ---
-import { siteConfig } from '../config/site';
-const items = [...siteConfig.marqueeItems, ...siteConfig.marqueeItems];
+import { getDict, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+const baseItems = Object.values(dict.marquee);
+const items = [...baseItems, ...baseItems];
 ---
 
 <div

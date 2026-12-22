@@ -3,21 +3,30 @@ import { ClientRouter } from 'astro:transitions';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../config/site';
+import { getDict, switchLangPath, type SupportedLang } from '../lib/i18n';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  lang?: SupportedLang;
 }
 
 const {
+  lang = 'pt',
   title = `${siteConfig.name} | Sites Profissionais e Anúncios para seu Negócio Crescer`,
   description = siteConfig.description,
   image = '/og-default.png',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUrl);
+const dict = getDict(lang);
+const siteOrigin = Astro.site ?? siteConfig.siteUrl;
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ptUrl = new URL(switchLangPath(Astro.url.pathname, 'pt'), siteOrigin);
+const esUrl = new URL(switchLangPath(Astro.url.pathname, 'es'), siteOrigin);
+const enUrl = new URL(switchLangPath(Astro.url.pathname, 'en'), siteOrigin);
+const ogLocale = lang === 'es' ? 'es_AR' : lang === 'en' ? 'en_US' : 'pt_BR';
 
 const schemaOrg = {
   '@context': 'https://schema.org',
@@ -47,13 +56,13 @@ const schemaOrg = {
 
 const whatsappHref = siteConfig.features.whatsAppNumber
   ? `https://wa.me/${siteConfig.features.whatsAppNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
-      siteConfig.features.whatsAppMessage
+      dict.whatsapp.message
     )}`
   : '#';
 ---
 
 <!doctype html>
-<html lang={siteConfig.locale}>
+<html lang={dict.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,13 +79,17 @@ const whatsappHref = siteConfig.features.whatsAppNumber
     <!-- End Google Tag Manager -->
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ptUrl} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -105,6 +118,42 @@ const whatsappHref = siteConfig.features.whatsAppNumber
         document.documentElement.classList.add('js-ready');
       }
     </script>
+    {lang === 'pt' && (
+      <script is:inline data-es-url={switchLangPath(Astro.url.pathname, 'es')} data-en-url={switchLangPath(Astro.url.pathname, 'en')}>
+        (function () {
+          try {
+            var saved = localStorage.getItem('sclm-lang');
+            if (saved) return;
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            var brZones = {
+              'America/Sao_Paulo': 1, 'America/Fortaleza': 1, 'America/Recife': 1,
+              'America/Bahia': 1, 'America/Belem': 1, 'America/Manaus': 1,
+              'America/Cuiaba': 1, 'America/Campo_Grande': 1, 'America/Porto_Velho': 1,
+              'America/Boa_Vista': 1, 'America/Rio_Branco': 1, 'America/Maceio': 1,
+              'America/Araguaina': 1, 'America/Santarem': 1, 'America/Noronha': 1
+            };
+            if (brZones[tz]) return;
+            var script = document.currentScript;
+            var esUrl = script && script.getAttribute('data-es-url');
+            var enUrl = script && script.getAttribute('data-en-url');
+            var esZones = {
+              'America/Buenos_Aires': 1, 'America/Montevideo': 1, 'America/Santiago': 1,
+              'America/Bogota': 1, 'America/Lima': 1, 'America/Mexico_City': 1, 'Europe/Madrid': 1
+            };
+            if ((tz.indexOf('America/Argentina/') === 0 || esZones[tz]) && esUrl) {
+              window.location.replace(esUrl + window.location.search + window.location.hash);
+              return;
+            }
+            var navLang = (navigator.language || '').toLowerCase();
+            if (navLang.indexOf('es') === 0 && esUrl) {
+              window.location.replace(esUrl + window.location.search + window.location.hash);
+            } else if (navLang.indexOf('en') === 0 && enUrl) {
+              window.location.replace(enUrl + window.location.search + window.location.hash);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body class="bg-[var(--canvas)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--canvas)]">
     <!-- Google Tag Manager (noscript) -->
@@ -125,14 +174,15 @@ const whatsappHref = siteConfig.features.whatsAppNumber
       style="transform: scaleX(0);"
     ></div>
 
-    <Navbar />
+    <Navbar lang={lang} />
     <main id="main-content" class="min-h-screen">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
 
     {siteConfig.features.enableWhatsApp && (
       <a
+        data-whatsapp-link
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
@@ -148,15 +198,47 @@ const whatsappHref = siteConfig.features.whatsAppNumber
     )}
 
     <script>
-      import gsap from 'gsap';
-      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      type GsapModule = typeof import('gsap')['default'];
+      type ScrollTriggerModule = typeof import('gsap/ScrollTrigger')['ScrollTrigger'];
 
-      gsap.registerPlugin(ScrollTrigger);
-
-      let activeCtx: gsap.Context | null = null;
+      let gsapRef: GsapModule | null = null;
+      let scrollTriggerRef: ScrollTriggerModule | null = null;
+      let activeCtx: { revert: () => void } | null = null;
       let interactionAbort: AbortController | null = null;
+      let scheduleAbort: AbortController | null = null;
+      let idleHandle: number | null = null;
+
+      async function loadGsap() {
+        if (gsapRef && scrollTriggerRef) {
+          return { gsap: gsapRef, ScrollTrigger: scrollTriggerRef };
+        }
+        const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+          import('gsap'),
+          import('gsap/ScrollTrigger'),
+        ]);
+        gsap.registerPlugin(ScrollTrigger);
+        gsapRef = gsap;
+        scrollTriggerRef = ScrollTrigger;
+        return { gsap, ScrollTrigger };
+      }
+
+      function cancelScheduledMotion() {
+        if (scheduleAbort) {
+          scheduleAbort.abort();
+          scheduleAbort = null;
+        }
+        if (idleHandle !== null) {
+          if ('cancelIdleCallback' in window) {
+            (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleHandle);
+          } else {
+            clearTimeout(idleHandle);
+          }
+          idleHandle = null;
+        }
+      }
 
       function cleanupMotion() {
+        cancelScheduledMotion();
         if (interactionAbort) {
           interactionAbort.abort();
           interactionAbort = null;
@@ -165,10 +247,12 @@ const whatsappHref = siteConfig.features.whatsAppNumber
           activeCtx.revert();
           activeCtx = null;
         }
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+        if (scrollTriggerRef) {
+          scrollTriggerRef.getAll().forEach((trigger) => trigger.kill());
+        }
       }
 
-      function initMotion() {
+      async function initMotion() {
         cleanupMotion();
 
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -184,6 +268,8 @@ const whatsappHref = siteConfig.features.whatsAppNumber
         }
 
         document.documentElement.classList.add('js-ready');
+        const { gsap, ScrollTrigger } = await loadGsap();
+
         interactionAbort = new AbortController();
         const { signal } = interactionAbort;
         const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -260,28 +346,6 @@ const whatsappHref = siteConfig.features.whatsAppNumber
                   end: 'bottom bottom',
                   scrub: 0.15,
                 },
-              }
-            );
-          }
-
-          // Hero mini conversion bar-chart growth
-          const heroBars = document.querySelectorAll<HTMLElement>('[data-hero-bar]');
-          if (heroBars.length > 0) {
-            gsap.fromTo(
-              heroBars,
-              {
-                scaleY: 0.12,
-                opacity: 0.45,
-                transformOrigin: 'bottom center',
-              },
-              {
-                scaleY: 1,
-                opacity: 1,
-                duration: 0.85,
-                ease: 'power3.out',
-                stagger: 0.08,
-                delay: 0.15,
-                clearProps: 'transform,opacity',
               }
             );
           }
@@ -396,11 +460,51 @@ const whatsappHref = siteConfig.features.whatsAppNumber
         ScrollTrigger.refresh();
       }
 
+      function scheduleMotionInit() {
+        cancelScheduledMotion();
+        if (gsapRef) {
+          void initMotion();
+          return;
+        }
+
+        const triggerNow = () => {
+          cancelScheduledMotion();
+          void initMotion();
+        };
+
+        scheduleAbort = new AbortController();
+        const { signal } = scheduleAbort;
+        window.addEventListener('scroll', triggerNow, { passive: true, once: true, signal });
+        window.addEventListener('pointerdown', triggerNow, { passive: true, once: true, signal });
+        window.addEventListener('touchstart', triggerNow, { passive: true, once: true, signal });
+        window.addEventListener('keydown', triggerNow, { passive: true, once: true, signal });
+
+        if ('requestIdleCallback' in window) {
+          idleHandle = (window as unknown as {
+            requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+          }).requestIdleCallback(triggerNow, { timeout: 1800 });
+        } else {
+          idleHandle = window.setTimeout(triggerNow, 1200);
+        }
+      }
+
       document.addEventListener('astro:before-swap', cleanupMotion);
 
       let hasTrackedInitialLoad = false;
       document.addEventListener('astro:page-load', () => {
-        initMotion();
+        document.querySelectorAll<HTMLAnchorElement>('a[data-lang-link]').forEach((link) => {
+          link.addEventListener('click', () => {
+            const target = link.dataset.langLink;
+            if (target === 'pt' || target === 'es' || target === 'en') {
+              try {
+                localStorage.setItem('sclm-lang', target);
+              } catch {
+                // ignore storage errors
+              }
+            }
+          });
+        });
+        scheduleMotionInit();
         if (hasTrackedInitialLoad) {
           (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
             event: 'page_view',

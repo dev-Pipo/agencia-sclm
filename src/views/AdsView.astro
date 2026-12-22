@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { siteConfig } from '../config/site';
+import { getDict, localizePath, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+
+const platforms =
+  lang === 'es'
+    ? [
+        {
+          badge: 'QUIEN YA BUSCA',
+          title: 'Google Ads (Búsqueda)',
+          description: 'Aparecé en el momento exacto en que clientes buscan tu servicio en Google, en tu ciudad, país o en el exterior.',
+          bullets: ['Anuncios para quienes tienen interés real en comprar', 'Filtros para evitar clics que no se convierten', 'Segmentación por ciudad, país o región'],
+          metric: '+3x',
+          metricLabel: 'Más visibilidad frente a quienes ya buscan tu servicio',
+          accent: '#55682D',
+          badgeText: '#F8F4E6',
+        },
+        {
+          badge: 'DESCUBRIMIENTO',
+          title: 'Instagram y Facebook Ads',
+          description: 'Anuncios visuales y directos para presentar tu marca a más personas y llevar interesados a tu sitio o WhatsApp.',
+          bullets: ['Campañas pensadas para destacar en celular', 'Pruebas de mensajes para encontrar lo que más vende', 'Anuncios para recordar a quienes ya visitaron tu página'],
+          metric: '+40%',
+          metricLabel: 'Más contactos calificados con pruebas continuas',
+          accent: '#242E20',
+          badgeText: '#C4D398',
+        },
+      ]
+    : lang === 'en'
+      ? [
+          {
+            badge: 'HIGH INTENT',
+            title: 'Google Ads (Search)',
+            description: 'Show up right when customers search for your service on Google, locally or internationally.',
+            bullets: ['Ads targeting buyers ready to inquire', 'Filters to avoid wasted irrelevant clicks', 'City, regional, or global targeting'],
+            metric: '+3x',
+            metricLabel: 'More visibility for people already searching for you',
+            accent: '#55682D',
+            badgeText: '#F8F4E6',
+          },
+          {
+            badge: 'DISCOVERY',
+            title: 'Instagram & Facebook Ads',
+            description: 'Visual ads that introduce your brand to new audiences and send leads straight to your website or WhatsApp.',
+            bullets: ['Mobile-first creative built to stop the scroll', 'Message testing to uncover top performers', 'Retargeting for past site visitors'],
+            metric: '+40%',
+            metricLabel: 'More qualified inquiries with ongoing ad testing',
+            accent: '#242E20',
+            badgeText: '#C4D398',
+          },
+        ]
+      : [
+          {
+            badge: 'QUEM JÁ PROCURA',
+            title: 'Google Ads (Pesquisa)',
+            description: 'Apareça no exato momento em que clientes procuram pelo seu serviço no Google, seja na sua cidade, em todo o Brasil ou fora do país.',
+            bullets: ['Anúncios para quem tem interesse real em comprar', 'Filtros para evitar cliques que não viram negócio', 'Direcionamento por cidade, estado ou país inteiro'],
+            metric: '+3x',
+            metricLabel: 'Mais visibilidade para quem já busca pelo seu serviço',
+            accent: '#55682D',
+            badgeText: '#F8F4E6',
+          },
+          {
+            badge: 'DESCOBERTA',
+            title: 'Instagram e Facebook Ads',
+            description: 'Anúncios visuais e diretos para apresentar a sua marca para mais pessoas e levar interessados direto para o seu site ou pedido de orçamento.',
+            bullets: ['Campanhas pensadas para chamar atenção no celular', 'Testes de mensagens para descobrir o que vende mais', 'Anúncios para relembrar quem já visitou a sua página'],
+            metric: '+40%',
+            metricLabel: 'Mais contatos qualificados com testes contínuos de anúncios',
+            accent: '#242E20',
+            badgeText: '#C4D398',
+          },
+        ];
+
+const method =
+  lang === 'es'
+    ? [
+        { step: '01', title: 'Metas Claras', text: 'Medimos lo que importa: consultas y presupuestos reales, nunca métricas vacías.' },
+        { step: '02', title: 'Segmentación Inteligente', text: 'Llegamos al público correcto en tu ciudad, país o exterior sin desperdiciar presupuesto.' },
+        { step: '03', title: 'Página y Anuncio Alineados', text: 'Quien hace clic encuentra exactamente lo prometido, aumentando las conversiones.' },
+        { step: '04', title: 'Reportes Simples', text: 'Te explicamos claro cuánto se invirtió, cuántas personas llegaron y cómo seguimos mejorando.' },
+      ]
+    : lang === 'en'
+      ? [
+          { step: '01', title: 'Clear Goals', text: 'We track real inquiries and leads, never vanity metrics.' },
+          { step: '02', title: 'Smart Targeting', text: 'Reach the right audience locally or internationally without wasting budget.' },
+          { step: '03', title: 'Aligned Page & Ad', text: 'Visitors land on a page matching the exact ad promise to boost conversions.' },
+          { step: '04', title: 'Simple Reports', text: 'Plain-language updates on spend, clicks, and leads generated.' },
+        ]
+      : [
+          { step: '01', title: 'Metas Claras', text: 'Acompanhamos o que realmente importa: pessoas chamando e pedindo orçamento, nunca números vazios.' },
+          { step: '02', title: 'Segmentação Regional ou Nacional', text: 'Direcionamos seus anúncios para o público certo, seja na sua cidade, em todo o Brasil ou no exterior, evitando desperdício de verba.' },
+          { step: '03', title: 'Página e Anúncio Alinhados', text: 'Quem clica no anúncio encontra exatamente o que prometemos na página, aumentando suas chances de fechar venda.' },
+          { step: '04', title: 'Relatórios Simples', text: 'Explicamos de forma direta quanto foi investido, quantas pessoas chegaram e como estamos melhorando os resultados.' },
+        ];
+
+const faqs =
+  lang === 'es'
+    ? [
+        { q: '¿Cuál es la inversión mínima en anuncios para empezar?', a: 'Definimos el presupuesto según tu negocio y mercado para validar retorno antes de escalar.' },
+        { q: '¿El valor de gestión incluye lo que se paga a Google e Instagram?', a: 'No. La inversión publicitaria se paga directo a las plataformas, separada de nuestro servicio de gestión.' },
+        { q: '¿Necesito tener un sitio nuevo antes de anunciar?', a: 'No es obligatorio, pero una página clara y rápida en celular aprovecha mucho mejor cada clic.' },
+      ]
+    : lang === 'en'
+      ? [
+          { q: 'What is the minimum ad budget to start?', a: 'We tailor the budget to your market so you can validate ROI before scaling.' },
+          { q: 'Does your management fee include ad spend?', a: 'No. Ad spend is paid directly to Google/Meta with full transparency, separate from our management fee.' },
+          { q: 'Do I need a new website before running ads?', a: 'Not strictly, though a fast, focused landing page turns significantly more paid clicks into leads.' },
+        ]
+      : [
+          { q: 'Qual o investimento mínimo em anúncios para começar?', a: 'Definimos a verba de acordo com o seu negócio e a região que deseja alcançar. Trabalhamos com valores realistas para você validar retorno antes de aumentar o investimento.' },
+          { q: 'O valor da gestão já inclui o dinheiro gasto no Google e Instagram?', a: 'Não. A verba dos anúncios é paga diretamente por você às plataformas com total transparência, separada do nosso trabalho de gestão.' },
+          { q: 'Preciso ter um site novo antes de anunciar?', a: 'Não é obrigatório, mas uma página clara, rápida no celular e bem estruturada aproveita muito melhor cada clique e aumenta o número de contatos.' },
+          { q: 'Vocês atendem campanhas fora de São Paulo?', a: 'Sim! Gerenciamos campanhas para empresas de todo o Brasil e também para projetos internacionais.' },
+        ];
+
+const pageTitle =
+  lang === 'es'
+    ? `Anuncios Pagos en Google e Instagram | ${siteConfig.name}`
+    : lang === 'en'
+      ? `Paid Ads (Google & Instagram) | ${siteConfig.name}`
+      : `Anúncios Pagos no Google e Instagram | ${siteConfig.name}`;
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={dict.adsPage.subtitle}>
+  <section class="relative overflow-hidden pt-32 pb-20 sm:pt-36 sm:pb-24 arch-grid hairline-b">
+    <div
+      class="hero-living-spotlight-warm pointer-events-none absolute -top-20 right-[-8%] h-[420px] w-[420px] rounded-full opacity-[0.13] blur-3xl"
+      style="background: radial-gradient(circle, #FF9868 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <a
+            href={localizePath('/', lang)}
+            class="inline-flex items-center gap-2 font-sans text-[11px] font-bold tracking-[0.16em] text-[var(--ink-muted)] uppercase transition-colors hover:text-[var(--accent)]"
+          >
+            <span>{dict.adsPage.back}</span>
+          </a>
+          <p class="mt-6 font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
+            {dict.adsPage.eyebrow}
+          </p>
+          <h1
+            class="mt-4 font-brand-heading text-[clamp(2.6rem,5.4vw,4.5rem)] leading-[1.06] tracking-[-0.02em] text-[var(--ink)]"
+            set:html={dict.adsPage.titleHtml}
+          />
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            {dict.adsPage.subtitle}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#contato"
+              class="magnetic-btn inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 py-4 text-sm font-bold text-[var(--canvas)] transition-colors duration-300 hover:bg-[var(--accent-hover)]"
+            >
+              <span>{dict.adsPage.ctaPrimary}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={localizePath('/criacao-de-sites', lang)}
+              class="magnetic-btn inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/18 bg-white px-6 py-4 text-sm font-bold text-[var(--ink)] transition-colors hover:border-[var(--ink)]/35"
+            >
+              <span>{dict.adsPage.ctaSecondary}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative lg:col-span-5">
+          <div class="relative mx-auto max-w-md space-y-4 lg:max-w-none">
+            <div class="rounded-2xl border border-[var(--ink)]/12 bg-white p-5 shadow-[0_18px_45px_-24px_rgba(36,46,32,0.18)]">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[10px] font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
+                  {lang === 'es' ? 'Patrocinado · Google' : lang === 'en' ? 'Sponsored · Google' : 'Patrocinado · Google'}
+                </span>
+                <span class="text-[10px] font-bold text-[var(--accent)]">{lang === 'es' ? 'Primer lugar' : lang === 'en' ? 'Top results' : 'Topo das buscas'}</span>
+              </div>
+              <div class="mt-3 flex items-center gap-2 rounded-xl bg-[var(--canvas)] px-3 py-2 text-xs text-[var(--ink-muted)]">
+                <svg class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <span>{lang === 'es' ? 'mejor servicio cerca de mí' : lang === 'en' ? 'best service near me' : 'melhor serviço perto de mim'}</span>
+              </div>
+              <div class="mt-3">
+                <p class="text-sm font-bold text-[var(--accent)]">
+                  {lang === 'es' ? 'Tu Empresa | Pedí presupuesto hoy' : lang === 'en' ? 'Your Business | Get a quote today' : 'Sua Empresa | Peça seu orçamento hoje'}
+                </p>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {lang === 'es' ? 'Atención rápida y respuesta directa para lo que necesitás.' : lang === 'en' ? 'Fast response and trusted service ready to help.' : 'Atendimento rápido, qualidade comprovada e resposta direta para o que você precisa.'}
+                </p>
+              </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-[26px] border border-[var(--ink)]/12 bg-[var(--olive-light)] p-6 text-[var(--ink)] shadow-[0_26px_60px_-24px_rgba(36,46,32,0.22)]">
+              <div class="flex items-center justify-between">
+                <span class="font-sans text-[10px] font-bold tracking-[0.2em] uppercase">
+                  INSTAGRAM &amp; FACEBOOK
+                </span>
+                <span class="rounded-full bg-[var(--ink)] px-2.5 py-0.5 font-sans text-[9px] font-bold text-[var(--canvas)] uppercase">
+                  {lang === 'es' ? 'Anuncio' : lang === 'en' ? 'Ad' : 'Anúncio'}
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-end justify-between gap-4">
+                <div>
+                  <p class="font-brand-heading text-3xl leading-[1.08] tracking-[-0.02em]">
+                    {lang === 'es' ? 'Más clientes' : lang === 'en' ? 'More clients' : 'Mais clientes'}<br />
+                    {lang === 'es' ? 'viendo tu marca.' : lang === 'en' ? 'seeing your brand.' : 'vendo a sua marca.'}
+                  </p>
+                  <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2 text-[11px] font-bold text-[var(--canvas)]">
+                    {lang === 'es' ? 'Saber más →' : lang === 'en' ? 'Learn more →' : 'Saiba mais →'}
+                  </span>
+                </div>
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--ink)]" aria-hidden="true">
+                  <span class="h-7 w-7 rounded-full bg-[var(--signal)]"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="animate-float-delayed inline-flex items-center gap-3.5 rounded-2xl border border-white/15 bg-[var(--ink)] px-5 py-3.5 text-[var(--canvas)] shadow-[0_18px_40px_-12px_rgba(36,46,32,0.34)]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--signal)]/20 text-[var(--signal)]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                  <polyline points="16 7 22 7 22 13" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-brand-heading text-base leading-none text-[var(--olive-light)]">
+                  {lang === 'es' ? 'Resultados de campaña' : lang === 'en' ? 'Campaign results' : 'Resultados da campanha'}
+                </p>
+                <p class="mt-1 font-sans text-[10px] font-bold tracking-[0.12em] text-white/65 uppercase">
+                  {lang === 'es' ? '+38 nuevas consultas · Brasil y Argentina' : lang === 'en' ? '+38 new leads · Brazil & global' : '+38 novos contatos · Brasil e exterior'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms Grid -->
+  <section class="py-20 sm:py-24 hairline-b">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid gap-7 lg:grid-cols-2" data-card-group>
+        {platforms.map((platform) => (
+          <article
+            data-card-reveal
+            class="flex flex-col justify-between rounded-[28px] border border-[var(--ink)]/12 bg-white p-8 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(36,46,32,0.14)] sm:p-10"
+          >
+            <div>
+              <span
+                class="inline-flex items-center rounded-full px-3.5 py-1 font-sans text-[10px] font-bold tracking-[0.14em] uppercase"
+                style={`background-color: ${platform.accent}; color: ${platform.badgeText};`}
+              >
+                {platform.badge}
+              </span>
+              <h2 class="mt-5 font-brand-heading text-3xl text-[var(--ink)] sm:text-4xl">
+                {platform.title}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+                {platform.description}
+              </p>
+              <ul class="mt-6 space-y-2.5 border-t border-[var(--ink)]/10 pt-6 text-sm text-[var(--ink)]">
+                {platform.bullets.map((bullet) => (
+                  <li class="flex items-center gap-2.5">
+                    <span class="h-2 w-2 shrink-0 rounded-full" style={`background-color: ${platform.accent};`}></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8 flex items-center gap-4 rounded-2xl border border-[var(--ink)]/10 bg-[var(--canvas)] px-5 py-4">
+              <p
+                class="shrink-0 font-brand-heading text-4xl leading-none sm:text-5xl"
+                style={`color: ${platform.accent};`}
+              >
+                {platform.metric}
+              </p>
+              <p class="text-xs font-bold leading-snug text-[var(--ink)] sm:text-sm">
+                {platform.metricLabel}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology Dark Band -->
+  <section class="bg-[var(--ink)] py-20 text-[var(--canvas)] sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="max-w-2xl" data-reveal="scroll">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--olive-light)] uppercase">
+          {dict.adsPage.darkEyebrow}
+        </p>
+        <h2
+          class="mt-3 font-brand-heading text-3xl leading-[1.14] sm:text-4xl"
+          set:html={dict.adsPage.darkTitleHtml}
+        />
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {method.map((item, idx) => (
+          <div
+            data-reveal="scroll"
+            data-delay={String(idx * 0.06)}
+            class="rounded-2xl border border-white/14 bg-white/[0.05] p-6"
+          >
+            <span class="font-sans text-xs font-bold tracking-[0.12em] text-[var(--olive-light)]">{item.step}</span>
+            <h3 class="mt-4 font-brand-heading text-xl text-[var(--canvas)]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/70">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 sm:py-24 hairline-b">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8 lg:px-10">
+      <div class="text-center" data-reveal="scroll">
+        <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--accent)] uppercase">
+          {dict.adsPage.faqEyebrow}
+        </p>
+        <h2 class="mt-3 font-brand-heading text-3xl sm:text-4xl">
+          {dict.adsPage.faqTitle}
+        </h2>
+      </div>
+
+      <div class="mt-12 space-y-3" data-reveal="scroll" data-delay="0.08">
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl border border-[var(--ink)]/12 bg-white px-6 py-5 transition-colors open:border-[var(--accent)]/45">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-brand-heading text-xl text-[var(--ink)]">
+              <span>{faq.q}</span>
+              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] font-sans text-xl font-bold leading-none text-[var(--ink)]">
+                +
+              </span>
+            </summary>
+            <p class="mt-4 pr-8 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactSection lang={lang} preselectedService="trafego-pago" />
+</BaseLayout>

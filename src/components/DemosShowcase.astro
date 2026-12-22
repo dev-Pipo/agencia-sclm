@@ -1,6 +1,19 @@
 ---
 import { siteConfig } from '../config/site';
-import { withBase } from '../lib/url';
+import { getDict, localizePath, type SupportedLang } from '../lib/i18n';
+
+interface Props {
+  lang?: SupportedLang;
+}
+
+const { lang = 'pt' } = Astro.props;
+const dict = getDict(lang);
+
+const demoText = [
+  { summary: dict.demos.d1Summary, metric: dict.demos.d1Metric, metricLabel: dict.demos.d1MetricLabel },
+  { summary: dict.demos.d2Summary, metric: dict.demos.d2Metric, metricLabel: dict.demos.d2MetricLabel },
+  { summary: dict.demos.d3Summary, metric: dict.demos.d3Metric, metricLabel: dict.demos.d3MetricLabel },
+];
 ---
 
 <section class="relative overflow-hidden bg-[var(--ink)] py-24 text-[var(--canvas)] sm:py-28 lg:py-32">
@@ -11,18 +24,19 @@ import { withBase } from '../lib/url';
     <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal="scroll">
       <div>
         <p class="font-sans text-[11px] font-bold tracking-[0.18em] text-[var(--olive-light)] uppercase">
-          02 / PROJETOS EM DESTAQUE
+          {dict.demos.eyebrow}
         </p>
-        <h2 class="mt-4 max-w-2xl font-brand-heading text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.08] tracking-[-0.015em]">
-          Veja como transformamos marcas em <span class="text-[var(--olive-light)]">negócios que vendem</span><span class="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[var(--signal)] align-baseline" aria-hidden="true"></span>
-        </h2>
+        <h2
+          class="mt-4 max-w-2xl font-brand-heading text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.08] tracking-[-0.015em]"
+          set:html={dict.demos.titleHtml}
+        />
       </div>
 
       <a
-        href={withBase('/projetos')}
+        href={localizePath('/projetos', lang)}
         class="magnetic-btn group inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/10"
       >
-        <span>Explorar todos os projetos</span>
+        <span>{dict.demos.ctaAll}</span>
         <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -32,9 +46,9 @@ import { withBase } from '../lib/url';
 
     <!-- Demo Cards -->
     <div data-card-group class="mt-16 grid gap-7 lg:grid-cols-3">
-      {siteConfig.demos.map((demo) => (
+      {siteConfig.demos.map((demo, dIdx) => (
         <a
-          href={withBase(`/projetos/${demo.id}`)}
+          href={localizePath(`/projetos/${demo.id}`, lang)}
           data-card-reveal
           class="group flex flex-col overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.04] hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.07]"
         >
@@ -121,14 +135,14 @@ import { withBase } from '../lib/url';
                 {demo.title}
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-white/60">
-                {demo.summary}
+                {demoText[dIdx].summary}
               </p>
             </div>
 
             <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
               <div>
-                <p class="font-brand-heading text-xl text-[var(--olive-light)]">{demo.metric}</p>
-                <p class="text-[11px] text-white/55">{demo.metricLabel}</p>
+                <p class="font-brand-heading text-xl text-[var(--olive-light)]">{demoText[dIdx].metric}</p>
+                <p class="text-[11px] text-white/55">{demoText[dIdx].metricLabel}</p>
               </div>
               <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-[var(--canvas)] transition-all duration-300 group-hover:border-[var(--signal)] group-hover:bg-[var(--signal)] group-hover:text-[var(--ink)]">
                 <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
